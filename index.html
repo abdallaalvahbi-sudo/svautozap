@@ -1,1239 +1,554 @@
 <!DOCTYPE html>
-<html lang="ru" class="dark">
+<html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>svAUTOZAP — Склад и каталог запчастей Mercedes</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-                        mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
-                    },
-                    colors: {
-                        slate: {
-                            850: '#152033',
-                            900: '#0f172a',
-                            950: '#090e1a',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-    <!-- Шрифт Inter -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-    <style>
-        body {
-            background-color: #0f172a;
-            color: #f8fafc;
-            font-family: 'Inter', system-ui, sans-serif;
-            -webkit-tap-highlight-color: transparent;
-        }
-
-        /* Тонкий скроллбар для темной темы */
-        ::-webkit-scrollbar {
-            width: 8px;
-            height: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #0f172a;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #334155;
-            border-radius: 4px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #475569;
-        }
-
-        /* Стили для печати термоэтикетки 58x40 мм */
-        @media print {
-            @page {
-                size: 58mm 40mm;
-                margin: 0;
-            }
-            html, body {
-                background: #ffffff !important;
-                color: #000000 !important;
-                margin: 0 !important;
-                padding: 0 !important;
-                width: 58mm !important;
-                height: 40mm !important;
-                overflow: hidden !important;
-            }
-            body * {
-                visibility: hidden !important;
-            }
-            #sticker-print-area,
-            #sticker-print-area * {
-                visibility: visible !important;
-            }
-            #sticker-print-area {
-                position: fixed !important;
-                left: 0 !important;
-                top: 0 !important;
-                width: 58mm !important;
-                height: 40mm !important;
-                margin: 0 !important;
-                padding: 2mm 2.5mm !important;
-                background: #ffffff !important;
-                color: #000000 !important;
-                border: none !important;
-                box-shadow: none !important;
-                border-radius: 0 !important;
-                display: flex !important;
-                flex-direction: column !important;
-                justify-content: space-between !important;
-                box-sizing: border-box !important;
-            }
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>svAUTOZAP — Каталог запчастей</title>
+  <style>
+    :root {
+      --bg: #0f131a;
+      --panel: #171d27;
+      --panel-2: #1f2735;
+      --text: #eef3fa;
+      --muted: #98a6ba;
+      --accent: #2f80ed;
+      --accent-2: #1d63c4;
+      --border: #2c374b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(15, 19, 26, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      font-size: 18px;
+    }
+    .brand span { color: #67a8ff; }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    button, .btn {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 14px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    button:hover, .btn:hover { border-color: var(--accent); }
+    button.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+    button.primary:hover { background: var(--accent-2); }
+    button.danger { border-color: #7a2e38; color: #ff9aa6; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 18px 16px 48px; }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .stat {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .stat small { color: var(--muted); display: block; }
+    .stat strong { font-size: 20px; margin-top: 4px; display: block; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+    input, select {
+      background: var(--panel);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 14px;
+      width: 100%;
+    }
+    .toolbar input { flex: 1 1 260px; }
+    .tabs { display: flex; gap: 6px; }
+    .tabs button.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 14px; }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .thumb {
+      width: 100%;
+      height: 170px;
+      object-fit: cover;
+      background: var(--panel-2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .card-body { padding: 12px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .badges { display: flex; gap: 6px; flex-wrap: wrap; }
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+    }
+    .badge.new { color: #7ee2a8; border-color: #2b6e49; }
+    .badge.used { color: #ffd07b; border-color: #7a581c; }
+    .title { font-weight: 700; font-size: 16px; margin: 0; }
+    .meta { font-size: 13px; color: var(--muted); }
+    .price { font-size: 19px; font-weight: 800; color: #7ab5ff; margin-top: auto; }
+    .admin-only { font-size: 12px; color: var(--muted); }
+    .actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      width: 100%;
+      max-width: 540px;
+      max-height: 92vh;
+      overflow: auto;
+      padding: 18px;
+    }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .form-grid .full { grid-column: 1 / -1; }
+    label { font-size: 12px; color: var(--muted); display: block; margin-bottom: 4px; }
+    .sticker {
+      width: 240px;
+      min-height: 160px;
+      background: #fff;
+      color: #111;
+      border-radius: 6px;
+      padding: 10px;
+      margin: 12px auto;
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px dashed #666;
+    }
+    .sticker-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid #111;
+      padding-bottom: 5px;
+      font-weight: 900;
+      font-size: 13px;
+    }
+    .sticker-sku { font-size: 18px; font-weight: 900; margin-top: 6px; }
+    .sticker-oem { font-size: 12px; font-weight: 700; }
+    .sticker-loc { font-size: 11px; color: #333; }
+    .barcode {
+      height: 26px;
+      margin-top: 6px;
+      background: repeating-linear-gradient(
+        90deg, #111 0 2px, #fff 2px 4px, #111 4px 5px, #fff 5px 8px
+      );
+    }
+    .client-banner {
+      background: #142238;
+      border: 1px solid #2b4c7e;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .hidden { display: none !important; }
+    @media print {
+      body * { visibility: hidden; }
+      #stickerPrintArea, #stickerPrintArea * { visibility: visible; }
+      #stickerPrintArea { position: fixed; left: 0; top: 0; margin: 0; border: none; }
+    }
+  </style>
 </head>
-<body class="min-h-screen flex flex-col bg-slate-900 text-slate-100 antialiased selection:bg-blue-600 selection:text-white">
-
-    <!-- ВЕРХНЯЯ ШАПКА -->
-    <header class="sticky top-0 z-30 bg-slate-950/90 backdrop-blur-md border-b border-slate-800">
-        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
-            <div class="flex flex-wrap items-center justify-between gap-3 py-3">
-                <!-- Логотип -->
-                <div class="flex items-center gap-3 cursor-pointer" id="logo-home">
-                    <div class="w-10 h-10 rounded-xl bg-slate-900 border border-slate-700 flex items-center justify-center shadow-lg shadow-blue-950/40 shrink-0">
-                        <!-- Минималистичная SVG-звезда Mercedes -->
-                        <svg viewBox="0 0 100 100" class="w-7 h-7 text-slate-100" fill="none" stroke="currentColor" stroke-width="5">
-                            <circle cx="50" cy="50" r="44"></circle>
-                            <path d="M50 6 L50 50 L88 72 M50 50 L12 72" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                        </svg>
-                    </div>
-                    <div class="leading-tight">
-                        <div class="flex items-center gap-2">
-                            <span class="text-lg sm:text-xl font-extrabold tracking-tight text-white">sv<span class="text-blue-500">AUTOZAP</span></span>
-                            <span id="sync-badge" class="hidden sm:inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">
-                                <span id="sync-dot" class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
-                                <span id="sync-text">Подключение...</span>
-                            </span>
-                        </div>
-                        <p class="text-[11px] text-slate-400 font-medium">Авторазбор &amp; Запчасти Mercedes-Benz</p>
-                    </div>
-                </div>
-
-                <!-- Правая панель: переключение режимов (Админка) или контакты (Клиент) -->
-                <div class="flex items-center gap-2 flex-wrap justify-end">
-                    <!-- Переключатель режимов (виден в админ-режиме или при ручном переключении) -->
-                    <div id="mode-switcher" class="inline-flex p-1 rounded-xl bg-slate-900 border border-slate-800">
-                        <button id="btn-mode-warehouse" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-blue-600 text-white shadow">
-                            Склад
-                        </button>
-                        <button id="btn-mode-client" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-400 hover:text-white">
-                            Каталог
-                        </button>
-                    </div>
-
-                    <!-- Кнопка копирования ссылки для клиентов (в режиме Склад) -->
-                    <button id="btn-copy-client-link" title="Скопировать ссылку на клиентский каталог"
-                        class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-200 transition-colors">
-                        <svg class="w-4 h-4 text-blue-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/>
-                        </svg>
-                        Ссылка клиентам
-                    </button>
-
-                    <!-- Кнопки связи (показываются в режиме Клиент) -->
-                    <div id="client-contact-buttons" class="hidden flex items-center gap-1.5 sm:gap-2">
-                        <a href="tel:+79898628851" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-white transition-colors">
-                            <svg class="w-4 h-4 text-blue-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
-                            </svg>
-                            <span class="hidden sm:inline">Позвонить</span>
-                        </a>
-                        <a href="https://wa.me/79990000000" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/40 text-xs font-semibold text-emerald-300 transition-colors">
-                            <span>WhatsApp</span>
-                        </a>
-                        <button type="button" id="btn-max-contact" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-blue-600/20 hover:bg-blue-600/30 border border-blue-500/40 text-xs font-semibold text-blue-300 transition-colors">
-                            <span>Max</span>
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </header>
-
-    <!-- ОСНОВНОЙ КОНТЕНТ -->
-    <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-5 sm:py-6 space-y-5">
-
-        <!-- СВОДКА СКЛАДА (только в режиме Склад) -->
-        <section id="warehouse-stats" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-            <div class="bg-slate-800/80 border border-slate-700/80 rounded-2xl p-4">
-                <p class="text-xs font-medium text-slate-400">Всего позиций</p>
-                <div class="mt-1 flex items-baseline gap-2">
-                    <span id="stat-total-count" class="text-2xl font-bold text-white">0</span>
-                    <span class="text-[11px] text-slate-400">шт.</span>
-                </div>
-                <p class="mt-1 text-[11px] text-slate-400">
-                    Б/У: <span id="stat-used-count" class="text-amber-300 font-semibold">0</span> • Новые: <span id="stat-new-count" class="text-blue-400 font-semibold">0</span>
-                </p>
-            </div>
-            <div class="bg-slate-800/80 border border-slate-700/80 rounded-2xl p-4">
-                <p class="text-xs font-medium text-slate-400">Сумма по закупке</p>
-                <p id="stat-total-cost" class="mt-1 text-xl sm:text-2xl font-bold text-slate-200">0 ₽</p>
-                <p class="mt-1 text-[11px] text-slate-500">Видно только на складе</p>
-            </div>
-            <div class="bg-slate-800/80 border border-slate-700/80 rounded-2xl p-4">
-                <p class="text-xs font-medium text-slate-400">Сумма по продаже</p>
-                <p id="stat-total-price" class="mt-1 text-xl sm:text-2xl font-bold text-blue-400">0 ₽</p>
-                <p class="mt-1 text-[11px] text-slate-400">Оценка склада</p>
-            </div>
-            <div class="bg-slate-800/80 border border-slate-700/80 rounded-2xl p-4">
-                <p class="text-xs font-medium text-slate-400">Ожидаемая маржа</p>
-                <p id="stat-total-margin" class="mt-1 text-xl sm:text-2xl font-bold text-emerald-400">0 ₽</p>
-                <p class="mt-1 text-[11px] text-emerald-400/70">Чистая прибыль</p>
-            </div>
-        </section>
-
-        <!-- ПАНЕЛЬ ФИЛЬТРОВ, ПОИСКА И КНОПКИ ДОБАВЛЕНИЯ -->
-        <section class="bg-slate-800/60 border border-slate-700/70 rounded-2xl p-3 sm:p-4 space-y-3">
-            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
-                <!-- Вкладки разделов: Б/У / Новые / Все -->
-                <div class="inline-flex p-1 rounded-xl bg-slate-900 border border-slate-800 self-start">
-                    <button data-tab="all" class="tab-btn px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-blue-600 text-white">
-                        Все
-                    </button>
-                    <button data-tab="used" class="tab-btn px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-400 hover:text-white">
-                        Б/У запчасти
-                    </button>
-                    <button data-tab="new" class="tab-btn px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-400 hover:text-white">
-                        Новые запчасти
-                    </button>
-                </div>
-
-                <!-- Кнопка + Добавить запчасть (только Склад) -->
-                <div id="warehouse-actions" class="flex items-center gap-2">
-                    <button id="btn-copy-link-mobile" class="sm:hidden flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs font-semibold text-slate-200">
-                        Ссылка клиентам
-                    </button>
-                    <button id="btn-open-add-modal" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 active:scale-[0.98] text-sm font-semibold text-white shadow-lg shadow-blue-900/40 transition-all">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
-                        </svg>
-                        Добавить запчасть
-                    </button>
-                </div>
-            </div>
-
-            <!-- Строка поиска -->
-            <div class="relative">
-                <svg class="w-5 h-5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
-                </svg>
-                <input
-                    id="search-input"
-                    type="text"
-                    placeholder="Поиск по OEM-номеру (A003...), артикулу (SV-1001), названию или месту на складе..."
-                    class="w-full pl-11 pr-10 py-3 rounded-xl bg-slate-900 border border-slate-700 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/30 outline-none text-sm sm:text-base text-white placeholder-slate-400 transition-all"
-                >
-                <button id="btn-clear-search" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white p-1">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
-                    </svg>
-                </button>
-            </div>
-        </section>
-
-        <!-- СПИСОК ЗАПЧАСТЕЙ -->
-        <section>
-            <div class="flex items-center justify-between mb-3 px-1">
-                <p id="results-count" class="text-xs sm:text-sm text-slate-400 font-medium">Загрузка...</p>
-                <button id="btn-reset-demo" class="hidden text-xs text-slate-500 hover:text-slate-300 underline transition-colors">
-                    Загрузить демо-базу
-                </button>
-            </div>
-
-            <div id="parts-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-                <!-- Карточки рендерятся через JS -->
-            </div>
-
-            <!-- Пустое состояние -->
-            <div id="empty-state" class="hidden text-center py-14 px-4 bg-slate-800/40 border border-dashed border-slate-700 rounded-2xl">
-                <svg class="w-12 h-12 mx-auto text-slate-600 mb-3" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
-                </svg>
-                <h3 class="text-base font-semibold text-slate-200">Запчасти не найдены</h3>
-                <p class="text-sm text-slate-400 mt-1">Попробуйте изменить поисковый запрос или переключите вкладку.</p>
-            </div>
-        </section>
-    </main>
-
-    <!-- ПОДВАЛ -->
-    <footer class="border-t border-slate-800 py-4 mt-8">
-        <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
-            <span>© svAUTOZAP — Авторазбор и магазин запчастей Mercedes-Benz</span>
-            <span id="footer-mode-label">Режим: Склад / Управление</span>
-        </div>
-    </footer>
-
-    <!-- МОДАЛЬНОЕ ОКНО: ДОБАВЛЕНИЕ / РЕДАКТИРОВАНИЕ ЗАПЧАСТИ -->
-    <div id="part-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/75 backdrop-blur-sm">
-        <div class="w-full max-w-2xl max-h-[92vh] overflow-y-auto bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl">
-            <div class="sticky top-0 z-10 flex items-center justify-between px-5 py-4 bg-slate-900 border-b border-slate-800">
-                <h2 id="modal-title" class="text-lg font-bold text-white">Добавить запчасть</h2>
-                <button id="btn-close-part-modal" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
-                    </svg>
-                </button>
-            </div>
-
-            <form id="part-form" class="p-5 space-y-4">
-                <input type="hidden" id="field-id">
-
-                <!-- Раздел (Б/У или Новая) -->
-                <div>
-                    <label class="block text-xs font-semibold text-slate-300 mb-2">Состояние / Раздел</label>
-                    <div class="grid grid-cols-2 gap-3">
-                        <label class="cursor-pointer">
-                            <input type="radio" name="condition" value="used" checked class="peer sr-only">
-                            <div class="py-2.5 px-3 rounded-xl border border-slate-700 bg-slate-800/60 text-center text-sm font-semibold text-slate-300 peer-checked:bg-amber-500/20 peer-checked:border-amber-400 peer-checked:text-amber-300 transition-all">
-                                Б/У запчасть
-                            </div>
-                        </label>
-                        <label class="cursor-pointer">
-                            <input type="radio" name="condition" value="new" class="peer sr-only">
-                            <div class="py-2.5 px-3 rounded-xl border border-slate-700 bg-slate-800/60 text-center text-sm font-semibold text-slate-300 peer-checked:bg-blue-500/20 peer-checked:border-blue-400 peer-checked:text-blue-300 transition-all">
-                                Новая запчасть
-                            </div>
-                        </label>
-                    </div>
-                </div>
-
-                <!-- Название -->
-                <div>
-                    <label for="field-name" class="block text-xs font-semibold text-slate-300 mb-1.5">Название запчасти *</label>
-                    <input id="field-name" type="text" required placeholder="Например: Блок управления АКПП ISM"
-                        class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 focus:border-blue-500 outline-none text-sm text-white">
-                </div>
-
-                <!-- OEM и Внутренний артикул -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                        <label for="field-oem" class="block text-xs font-semibold text-slate-300 mb-1.5">Оригинальный OEM-номер *</label>
-                        <input id="field-oem" type="text" required placeholder="A0034460310"
-                            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 focus:border-blue-500 outline-none text-sm font-mono uppercase text-white">
-                    </div>
-                    <div>
-                        <label for="field-sku" class="block text-xs font-semibold text-slate-300 mb-1.5">Внутренний артикул (SV-...)</label>
-                        <input id="field-sku" type="text" required placeholder="SV-1001"
-                            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 focus:border-blue-500 outline-none text-sm font-mono uppercase text-blue-300">
-                    </div>
-                </div>
-
-                <!-- Цены -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                        <label for="field-cost" class="block text-xs font-semibold text-slate-300 mb-1.5">Цена закупки, ₽ (скрыто от клиентов)</label>
-                        <input id="field-cost" type="number" min="0" step="1" value="0"
-                            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 focus:border-blue-500 outline-none text-sm text-white">
-                    </div>
-                    <div>
-                        <label for="field-price" class="block text-xs font-semibold text-slate-300 mb-1.5">Цена продажи, ₽ *</label>
-                        <input id="field-price" type="number" min="0" step="1" required placeholder="15000"
-                            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 focus:border-blue-500 outline-none text-sm text-white">
-                    </div>
-                </div>
-
-                <!-- Место на складе -->
-                <div>
-                    <label for="field-location" class="block text-xs font-semibold text-slate-300 mb-1.5">Место на складе (скрыто от клиентов)</label>
-                    <input id="field-location" type="text" placeholder="Например: Стеллаж A, Полка 2"
-                        class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 focus:border-blue-500 outline-none text-sm text-white">
-                </div>
-
-                <!-- Примечание -->
-                <div>
-                    <label for="field-note" class="block text-xs font-semibold text-slate-300 mb-1.5">Примечание / Применимость</label>
-                    <textarea id="field-note" rows="2" placeholder="Mercedes W221 / W211, оригинал, проверен"
-                        class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 focus:border-blue-500 outline-none text-sm text-white resize-none"></textarea>
-                </div>
-
-                <!-- Загрузка фото со сжатием -->
-                <div>
-                    <label class="block text-xs font-semibold text-slate-300 mb-1.5">Фото запчасти (автоматическое сжатие)</label>
-                    <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4">
-                        <div class="w-24 h-24 rounded-xl bg-slate-800 border border-slate-700 overflow-hidden flex items-center justify-center shrink-0">
-                            <img id="photo-preview" src="" alt="Предпросмотр" class="hidden w-full h-full object-cover">
-                            <svg id="photo-placeholder-icon" class="w-8 h-8 text-slate-600" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/>
-                            </svg>
-                        </div>
-                        <div class="flex flex-wrap gap-2">
-                            <label class="cursor-pointer inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-semibold text-white transition-colors">
-                                <svg class="w-4 h-4 text-blue-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
-                                </svg>
-                                Загрузить / Камера
-                                <input id="field-photo" type="file" accept="image/*" capture="environment" class="hidden">
-                            </label>
-                            <button type="button" id="btn-remove-photo" class="hidden px-3 py-2.5 rounded-xl bg-red-500/10 hover:bg-red-500/20 border border-red-500/30 text-xs font-semibold text-red-300 transition-colors">
-                                Удалить фото
-                            </button>
-                            <p class="w-full text-[11px] text-slate-400">Фото автоматически сжимается до ~600px для быстрой синхронизации.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Кнопки формы -->
-                <div class="pt-2 flex items-center justify-end gap-3 border-t border-slate-800">
-                    <button type="button" id="btn-cancel-part-modal" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm font-semibold text-slate-200 transition-colors">
-                        Отмена
-                    </button>
-                    <button type="submit" id="btn-save-part" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-sm font-semibold text-white shadow-lg shadow-blue-900/40 transition-colors">
-                        Сохранить запчасть
-                    </button>
-                </div>
-            </form>
-        </div>
+<body>
+  <header>
+    <div class="brand">
+      <svg width="26" height="26" viewBox="0 0 100 100" aria-hidden="true">
+        <circle cx="50" cy="50" r="46" fill="none" stroke="#eef3fa" stroke-width="5"/>
+        <polygon points="50,8 57,46 88,73 50,58 12,73 43,46" fill="#eef3fa"/>
+      </svg>
+      <div>sv<span>AUTOZAP</span></div>
     </div>
 
-    <!-- МОДАЛЬНОЕ ОКНО: ПЕЧАТЬ СТИКЕРА (58x40 мм) -->
-    <div id="sticker-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-        <div class="w-full max-w-md bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl overflow-hidden">
-            <div class="flex items-center justify-between px-5 py-4 border-b border-slate-800">
-                <div>
-                    <h2 class="text-base font-bold text-white">Предпросмотр стикера</h2>
-                    <p class="text-xs text-slate-400">Формат термопринтера 58 × 40 мм</p>
+    <div class="controls">
+      <button id="addPartBtn" class="primary hidden" type="button">+ Добавить запчасть</button>
+      <button id="logoutAdminBtn" class="hidden" type="button">Выйти из склада</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="clientBanner" class="client-banner">
+      <div>
+        <strong>Каталог svAUTOZAP</strong> — поиск по оригинальному OEM-номеру и артикулу.
+      </div>
+      <div class="controls">
+        <a class="btn" href="tel:+79898628851">Позвонить</a>
+        <a class="btn" target="_blank" rel="noopener" href="https://wa.me/79000000000">WhatsApp</a>
+        <a class="btn" target="_blank" rel="noopener" href="https://max.ru">Max</a>
+      </div>
+    </div>
+
+    <section id="statsSection" class="stats hidden"></section>
+
+    <section class="toolbar">
+      <input id="searchInput" type="search" placeholder="Поиск по OEM-номеру, артикулу или названию..." />
+      <div class="tabs">
+        <button class="active" data-cond="all" type="button">Все</button>
+        <button data-cond="used" type="button">Б/У</button>
+        <button data-cond="new" type="button">Новые</button>
+      </div>
+    </section>
+
+    <section id="partsGrid" class="grid"></section>
+  </main>
+
+  <div id="partModal" class="modal-backdrop">
+    <div class="modal">
+      <h3 id="modalTitle" style="margin-top:0;">Добавить запчасть</h3>
+      <form id="partForm" class="form-grid">
+        <input type="hidden" id="partId" />
+        <div>
+          <label>Раздел</label>
+          <select id="condition">
+            <option value="used">Б/У</option>
+            <option value="new">Новые</option>
+          </select>
+        </div>
+        <div>
+          <label>Артикул</label>
+          <input id="sku" required />
+        </div>
+        <div class="full">
+          <label>Название запчасти</label>
+          <input id="name" required />
+        </div>
+        <div>
+          <label>Оригинальный OEM-номер</label>
+          <input id="oem" required />
+        </div>
+        <div>
+          <label>Место на складе</label>
+          <input id="location" required />
+        </div>
+        <div>
+          <label>Цена закупа (₽)</label>
+          <input id="buyPrice" type="number" min="0" step="1" required />
+        </div>
+        <div>
+          <label>Цена продажи (₽)</label>
+          <input id="sellPrice" type="number" min="0" step="1" required />
+        </div>
+        <div class="full">
+          <label>Фото (камера или галерея)</label>
+          <input id="photoInput" type="file" accept="image/*" capture="environment" />
+        </div>
+        <div class="full actions" style="justify-content:flex-end;">
+          <button type="button" id="closePartModal">Отмена</button>
+          <button type="submit" class="primary">Сохранить</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="stickerModal" class="modal-backdrop">
+    <div class="modal" style="max-width:360px; text-align:center;">
+      <h3 style="margin-top:0;">Стикер 58×40 мм</h3>
+      <div id="stickerPrintArea" class="sticker">
+        <div>
+          <div class="sticker-top">
+            <span>svAUTOZAP</span>
+            <svg width="18" height="18" viewBox="0 0 100 100">
+              <circle cx="50" cy="50" r="45" fill="none" stroke="#111" stroke-width="7"/>
+              <polygon points="50,10 57,46 86,72 50,58 14,72 43,46" fill="#111"/>
+            </svg>
+          </div>
+          <div id="stSku" class="sticker-sku">SV-0001</div>
+          <div id="stMeta" class="sticker-oem">[Б/У] OEM: A0000000000</div>
+          <div id="stLoc" class="sticker-loc">Место: A-1</div>
+        </div>
+        <div class="barcode"></div>
+      </div>
+      <div class="actions" style="justify-content:center;">
+        <button type="button" class="primary" onclick="window.print()">Печатать</button>
+        <button type="button" id="closeStickerModal">Закрыть</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "svautozap_parts_v1";
+    const AUTH_KEY = "svautozap_admin_auth_v1";
+    const ADMIN_KEY = "sv6264";   // Смените на свой секретный ключ в ссылке: ?admin=ВАШ_КЛЮЧ
+    const ADMIN_PASS = "0357";  // Смените на свой пароль входа в склад
+
+    const params = new URLSearchParams(window.location.search);
+    const wantsAdmin = params.get("admin") === ADMIN_KEY;
+    let isAdmin = false;
+    let activeCondition = "all";
+    let currentPhotoData = "";
+
+    const seedParts = [
+      { id: "1", sku: "SV-1001", condition: "used", name: "Плата АКПП 7G-Tronic", oem: "A0335457332", location: "A-12", buyPrice: 9000, sellPrice: 15500, photo: "" },
+      { id: "2", sku: "SV-1002", condition: "new", name: "Фильтр масляный + прокладка", oem: "A2721800110", location: "B-03", buyPrice: 1200, sellPrice: 2400, photo: "" }
+    ];
+
+    function initAuth() {
+      if (!wantsAdmin) {
+        isAdmin = false;
+        return;
+      }
+      if (sessionStorage.getItem(AUTH_KEY) === "1") {
+        isAdmin = true;
+        return;
+      }
+      const entered = prompt("Введите пароль склада svAUTOZAP:");
+      if (entered === ADMIN_PASS) {
+        sessionStorage.setItem(AUTH_KEY, "1");
+        isAdmin = true;
+      } else {
+        alert("Неверный пароль. Открыт клиентский каталог.");
+        isAdmin = false;
+      }
+    }
+
+    function loadParts() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return seedParts;
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : seedParts;
+      } catch {
+        return seedParts;
+      }
+    }
+
+    function saveParts(parts) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(parts));
+    }
+
+    function nextSku(parts) {
+      const nums = parts.map(p => parseInt((p.sku || "").replace(/\D/g, ""), 10) || 1000);
+      return "SV-" + (Math.max(1000, ...nums) + 1);
+    }
+
+    function compressImage(file) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            const maxW = 800;
+            const scale = Math.min(1, maxW / img.width);
+            const canvas = document.createElement("canvas");
+            canvas.width = img.width * scale;
+            canvas.height = img.height * scale;
+            canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL("image/jpeg", 0.72));
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function render() {
+      const parts = loadParts();
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+
+      document.getElementById("addPartBtn").classList.toggle("hidden", !isAdmin);
+      document.getElementById("logoutAdminBtn").classList.toggle("hidden", !isAdmin);
+      document.getElementById("statsSection").classList.toggle("hidden", !isAdmin);
+      document.getElementById("clientBanner").classList.toggle("hidden", isAdmin);
+
+      if (isAdmin) {
+        const buySum = parts.reduce((s, p) => s + Number(p.buyPrice || 0), 0);
+        const sellSum = parts.reduce((s, p) => s + Number(p.sellPrice || 0), 0);
+        const margin = sellSum - buySum;
+        document.getElementById("statsSection").innerHTML = `
+          <div class="stat"><small>Позиций на складе</small><strong>${parts.length}</strong></div>
+          <div class="stat"><small>Закуп (сумма)</small><strong>${buySum.toLocaleString("ru-RU")} ₽</strong></div>
+          <div class="stat"><small>Продажа (сумма)</small><strong>${sellSum.toLocaleString("ru-RU")} ₽</strong></div>
+          <div class="stat"><small>Потенциальная маржа</small><strong>${margin.toLocaleString("ru-RU")} ₽</strong></div>
+        `;
+      }
+
+      const filtered = parts.filter(p => {
+        const condOk = activeCondition === "all" || p.condition === activeCondition;
+        const text = `${p.sku} ${p.name} ${p.oem}`.toLowerCase();
+        return condOk && (!q || text.includes(q));
+      });
+
+      const grid = document.getElementById("partsGrid");
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="meta">Ничего не найдено.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => {
+        const margin = Number(p.sellPrice || 0) - Number(p.buyPrice || 0);
+        return `
+          <article class="card">
+            ${p.photo
+              ? `<img class="thumb" src="${p.photo}" alt="${p.name}">`
+              : `<div class="thumb">Без фото</div>`}
+            <div class="card-body">
+              <div class="badges">
+                <span class="badge ${p.condition === "new" ? "new" : "used"}">${p.condition === "new" ? "НОВАЯ" : "Б/У"}</span>
+                <span class="badge">${p.sku}</span>
+              </div>
+              <h4 class="title">${p.name}</h4>
+              <div class="meta">OEM: <strong>${p.oem}</strong></div>
+              ${isAdmin ? `<div class="admin-only">Место: <strong>${p.location}</strong> · Закуп: ${Number(p.buyPrice).toLocaleString("ru-RU")} ₽ · Маржа: ${margin.toLocaleString("ru-RU")} ₽</div>` : ""}
+              <div class="price">${Number(p.sellPrice).toLocaleString("ru-RU")} ₽</div>
+              ${isAdmin ? `
+                <div class="actions">
+                  <button type="button" onclick="openSticker('${p.id}')">Стикер</button>
+                  <button type="button" onclick="editPart('${p.id}')">Изменить</button>
+                  <button type="button" class="danger" onclick="deletePart('${p.id}')">Удалить</button>
                 </div>
-                <button id="btn-close-sticker-modal" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
-                    </svg>
-                </button>
+              ` : ""}
             </div>
-
-            <div class="p-6 flex justify-center bg-slate-950/60">
-                <!-- ОБЛАСТЬ ПЕЧАТИ (строго 58x40 мм) -->
-                <div id="sticker-print-area" class="w-[290px] h-[200px] bg-white text-black rounded-lg shadow-xl border-2 border-slate-300 p-3 flex flex-col justify-between select-none">
-                    <!-- Шапка стикера: svAUTOZAP + Mercedes -->
-                    <div class="flex items-center justify-between border-b-2 border-black pb-1">
-                        <div class="flex items-center gap-1.5">
-                            <svg viewBox="0 0 100 100" class="w-5 h-5 text-black" fill="none" stroke="currentColor" stroke-width="6">
-                                <circle cx="50" cy="50" r="44"></circle>
-                                <path d="M50 6 L50 50 L88 72 M50 50 L12 72" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                            </svg>
-                            <span class="font-extrabold text-sm tracking-tight leading-none">svAUTOZAP</span>
-                        </div>
-                        <span id="st-badge" class="text-[11px] font-black px-1.5 py-0.5 border border-black rounded leading-none">[Б/У]</span>
-                    </div>
-
-                    <!-- Индивидуальный артикул -->
-                    <div class="text-center my-0.5">
-                        <div id="st-sku" class="text-3xl font-black font-mono tracking-wider leading-none">SV-1001</div>
-                    </div>
-
-                    <!-- Название и OEM -->
-                    <div class="space-y-0.5">
-                        <div id="st-name" class="text-[11px] font-bold leading-tight line-clamp-2">Название запчасти</div>
-                        <div class="flex items-center justify-between text-[10px] font-mono">
-                            <span id="st-oem" class="font-bold">OEM: A0034460310</span>
-                            <span id="st-loc" class="font-bold bg-black text-white px-1 rounded">Полка A-2</span>
-                        </div>
-                    </div>
-
-                    <!-- Простой SVG штрих-код -->
-                    <div class="pt-0.5">
-                        <svg id="st-barcode" class="w-full h-7" preserveAspectRatio="none"></svg>
-                    </div>
-                </div>
-            </div>
-
-            <div class="px-5 py-4 bg-slate-900 border-t border-slate-800 flex items-center justify-end gap-3">
-                <button id="btn-cancel-sticker" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm font-semibold text-slate-200">
-                    Закрыть
-                </button>
-                <button id="btn-do-print" class="inline-flex items-center gap-2 px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-sm font-semibold text-white shadow-lg shadow-blue-900/40">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
-                    </svg>
-                    Печатать
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- МОДАЛЬНОЕ ОКНО ПОДТВЕРЖДЕНИЯ УДАЛЕНИЯ -->
-    <div id="confirm-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
-        <div class="w-full max-w-sm bg-slate-900 border border-slate-700 rounded-2xl p-5 shadow-2xl space-y-4">
-            <h3 class="text-base font-bold text-white">Удалить запчасть?</h3>
-            <p id="confirm-text" class="text-sm text-slate-300">Вы уверены, что хотите удалить эту позицию со склада?</p>
-            <div class="flex items-center justify-end gap-2 pt-2">
-                <button id="btn-confirm-cancel" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm font-semibold text-slate-200">Отмена</button>
-                <button id="btn-confirm-ok" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-sm font-semibold text-white">Удалить</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- TOAST УВЕДОМЛЕНИЯ -->
-    <div id="toast" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300">
-        <div id="toast-inner" class="px-4 py-3 rounded-xl bg-slate-800 border border-slate-600 text-sm font-medium text-white shadow-xl">
-            Уведомление
-        </div>
-    </div>
-
-    <!-- ОСНОВНАЯ ЛОГИКА + FIREBASE -->
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import {
-            getFirestore, collection, doc, setDoc, deleteDoc, onSnapshot
-        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-
-        // ------------------------------------------------------------
-        // 1. ПРЕДЗАПОЛНЕННЫЕ РЕАЛИСТИЧНЫЕ ДЕМО-ЗАПЧАСТИ MERCEDES
-        // ------------------------------------------------------------
-        const DEMO_PARTS = [
-            {
-                id: 'demo-1',
-                condition: 'used',
-                name: 'Блок управления АКПП ISM (сервопривод)',
-                oem: 'A0002701752',
-                sku: 'SV-1001',
-                costPrice: 12000,
-                salePrice: 22500,
-                location: 'Стеллаж A, Полка 1',
-                note: 'Mercedes W221 / W211 / W164, 7G-Tronic, оригинал, проверен на стенде',
-                photo: ''
-            },
-            {
-                id: 'demo-2',
-                condition: 'used',
-                name: 'Электрогидравлическая плата АКПП 7G-Tronic (VGS2)',
-                oem: 'A0034460310',
-                sku: 'SV-1002',
-                costPrice: 14500,
-                salePrice: 26000,
-                location: 'Стеллаж A, Полка 2',
-                note: 'Mercedes W211 / W221 / W204, снята с контрактного авто из Японии',
-                photo: ''
-            },
-            {
-                id: 'demo-3',
-                condition: 'used',
-                name: 'Фара передняя правая Би-Ксенон (адаптив)',
-                oem: 'A2118203461',
-                sku: 'SV-1003',
-                costPrice: 18000,
-                salePrice: 32000,
-                location: 'Стеллаж C, Ячейка 4',
-                note: 'Mercedes E-Class W211 рестайлинг, все крепления целые',
-                photo: ''
-            },
-            {
-                id: 'demo-4',
-                condition: 'new',
-                name: 'Рычаг передней подвески нижний правый',
-                oem: 'A2213308207',
-                sku: 'SV-1004',
-                costPrice: 7200,
-                salePrice: 11500,
-                location: 'Стеллаж B, Полка 1',
-                note: 'Mercedes S-Class W221 (задний привод), новый оригинал/Lemförder',
-                photo: ''
-            },
-            {
-                id: 'demo-5',
-                condition: 'new',
-                name: 'Компрессор пневмоподвески Airmatic',
-                oem: 'A2213200704',
-                sku: 'SV-1005',
-                costPrice: 16500,
-                salePrice: 24900,
-                location: 'Стеллаж B, Полка 3',
-                note: 'Mercedes W221 / W216, новый в коробке, с реле в комплекте',
-                photo: ''
-            },
-            {
-                id: 'demo-6',
-                condition: 'used',
-                name: 'Блок розжига ксенона (блок управления фарой)',
-                oem: 'A2048203285',
-                sku: 'SV-1006',
-                costPrice: 4000,
-                salePrice: 7900,
-                location: 'Стеллаж A, Полка 4',
-                note: 'Mercedes C-Class W204 / W212, б/у оригинал, без влаги',
-                photo: ''
-            }
-        ];
-
-        // ------------------------------------------------------------
-        // 2. СОСТОЯНИЕ ПРИЛОЖЕНИЯ
-        // ------------------------------------------------------------
-        const urlParams = new URLSearchParams(window.location.search);
-        let appMode = urlParams.get('mode') === 'client' ? 'client' : 'warehouse';
-        let activeTab = 'all'; // 'all' | 'used' | 'new'
-        let searchQuery = '';
-        let parts = [];
-        let currentPhotoData = '';
-        let deleteTargetId = null;
-
-        // Firebase state
-        let db = null;
-        let auth = null;
-        let currentUser = null;
-        let appId = typeof __app_id !== 'undefined' ? __app_id : 'svautozap-app';
-        let firebaseReady = false;
-
-        // ------------------------------------------------------------
-        // 3. DOM ЭЛЕМЕНТЫ
-        // ------------------------------------------------------------
-        const syncBadge = document.getElementById('sync-badge');
-        const syncDot = document.getElementById('sync-dot');
-        const syncText = document.getElementById('sync-text');
-
-        const btnModeWarehouse = document.getElementById('btn-mode-warehouse');
-        const btnModeClient = document.getElementById('btn-mode-client');
-        const btnCopyClientLink = document.getElementById('btn-copy-client-link');
-        const btnCopyLinkMobile = document.getElementById('btn-copy-link-mobile');
-        const clientContactButtons = document.getElementById('client-contact-buttons');
-        const warehouseStats = document.getElementById('warehouse-stats');
-        const warehouseActions = document.getElementById('warehouse-actions');
-        const footerModeLabel = document.getElementById('footer-mode-label');
-
-        const statTotalCount = document.getElementById('stat-total-count');
-        const statUsedCount = document.getElementById('stat-used-count');
-        const statNewCount = document.getElementById('stat-new-count');
-        const statTotalCost = document.getElementById('stat-total-cost');
-        const statTotalPrice = document.getElementById('stat-total-price');
-        const statTotalMargin = document.getElementById('stat-total-margin');
-
-        const searchInput = document.getElementById('search-input');
-        const btnClearSearch = document.getElementById('btn-clear-search');
-        const resultsCount = document.getElementById('results-count');
-        const partsGrid = document.getElementById('parts-grid');
-        const emptyState = document.getElementById('empty-state');
-        const btnResetDemo = document.getElementById('btn-reset-demo');
-
-        // Модалка добавления/редактирования
-        const partModal = document.getElementById('part-modal');
-        const modalTitle = document.getElementById('modal-title');
-        const partForm = document.getElementById('part-form');
-        const fieldId = document.getElementById('field-id');
-        const fieldName = document.getElementById('field-name');
-        const fieldOem = document.getElementById('field-oem');
-        const fieldSku = document.getElementById('field-sku');
-        const fieldCost = document.getElementById('field-cost');
-        const fieldPrice = document.getElementById('field-price');
-        const fieldLocation = document.getElementById('field-location');
-        const fieldNote = document.getElementById('field-note');
-        const fieldPhoto = document.getElementById('field-photo');
-        const photoPreview = document.getElementById('photo-preview');
-        const photoPlaceholderIcon = document.getElementById('photo-placeholder-icon');
-        const btnRemovePhoto = document.getElementById('btn-remove-photo');
-
-        // Модалка стикера
-        const stickerModal = document.getElementById('sticker-modal');
-        const stBadge = document.getElementById('st-badge');
-        const stSku = document.getElementById('st-sku');
-        const stName = document.getElementById('st-name');
-        const stOem = document.getElementById('st-oem');
-        const stLoc = document.getElementById('st-loc');
-        const stBarcode = document.getElementById('st-barcode');
-
-        // Модалка подтверждения удаления
-        const confirmModal = document.getElementById('confirm-modal');
-        const confirmText = document.getElementById('confirm-text');
-
-        // ------------------------------------------------------------
-        // 4. ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ
-        // ------------------------------------------------------------
-        function formatRub(num) {
-            return new Intl.NumberFormat('ru-RU').format(Math.round(Number(num) || 0)) + ' ₽';
-        }
-
-        function showToast(msg, type = 'info') {
-            const toast = document.getElementById('toast');
-            const inner = document.getElementById('toast-inner');
-            inner.textContent = msg;
-            inner.className = 'px-4 py-3 rounded-xl border text-sm font-medium shadow-xl ' + (
-                type === 'success' ? 'bg-emerald-950/95 border-emerald-500/50 text-emerald-200' :
-                type === 'error' ? 'bg-red-950/95 border-red-500/50 text-red-200' :
-                'bg-slate-800 border-slate-600 text-white'
-            );
-            toast.classList.remove('opacity-0', 'translate-y-3');
-            clearTimeout(showToast._timer);
-            showToast._timer = setTimeout(() => {
-                toast.classList.add('opacity-0', 'translate-y-3');
-            }, 2600);
-        }
-
-        function setSyncStatus(status, text) {
-            syncBadge.classList.remove('hidden');
-            syncText.textContent = text;
-            syncDot.className = 'w-1.5 h-1.5 rounded-full ' + (
-                status === 'online' ? 'bg-emerald-400' :
-                status === 'local' ? 'bg-blue-400' : 'bg-amber-400 animate-pulse'
-            );
-        }
-
-        function generateNextSku() {
-            let maxNum = 1000;
-            for (const p of parts) {
-                const match = String(p.sku || '').match(/(\d+)/);
-                if (match) {
-                    const n = parseInt(match[1], 10);
-                    if (n > maxNum) maxNum = n;
-                }
-            }
-            return `SV-${maxNum + 1}`;
-        }
-
-        function escapeHtml(str) {
-            return String(str || '')
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;');
-        }
-
-        // Генерация визуального SVG-штрихкода на основе строки артикула
-        function renderBarcodeSvg(svgEl, codeText) {
-            const text = String(codeText || 'SV-1001');
-            let x = 4;
-            let rects = '';
-            const totalW = 240;
-            // Стартовые полосы
-            rects += `<rect x="${x}" y="0" width="2" height="100" fill="#000"/>`; x += 4;
-            rects += `<rect x="${x}" y="0" width="2" height="100" fill="#000"/>`; x += 5;
-
-            for (let i = 0; i < text.length; i++) {
-                const code = text.charCodeAt(i);
-                for (let b = 0; b < 5; b++) {
-                    const bit = (code >> b) & 1;
-                    const w = bit ? 4 : 2;
-                    if (b % 2 === 0 || bit) {
-                        rects += `<rect x="${x}" y="0" width="${w}" height="100" fill="#000"/>`;
-                    }
-                    x += w + 2;
-                    if (x > totalW - 14) break;
-                }
-                if (x > totalW - 14) break;
-            }
-            // Финальные полосы
-            rects += `<rect x="${totalW - 10}" y="0" width="2" height="100" fill="#000"/>`;
-            rects += `<rect x="${totalW - 6}" y="0" width="3" height="100" fill="#000"/>`;
-            svgEl.setAttribute('viewBox', `0 0 ${totalW} 100`);
-            svgEl.innerHTML = rects;
-        }
-
-        // Автоматическое сжатие загружаемого фото через canvas
-        function compressImageFile(file, maxSize = 600, quality = 0.72) {
-            return new Promise((resolve, reject) => {
-                const reader = new FileReader();
-                reader.onload = (e) => {
-                    const img = new Image();
-                    img.onload = () => {
-                        let { width, height } = img;
-                        if (width > height && width > maxSize) {
-                            height = Math.round(height * (maxSize / width));
-                            width = maxSize;
-                        } else if (height >= width && height > maxSize) {
-                            width = Math.round(width * (maxSize / height));
-                            height = maxSize;
-                        }
-                        const canvas = document.createElement('canvas');
-                        canvas.width = width;
-                        canvas.height = height;
-                        const ctx = canvas.getContext('2d');
-                        ctx.drawImage(img, 0, 0, width, height);
-                        resolve(canvas.toDataURL('image/jpeg', quality));
-                    };
-                    img.onerror = reject;
-                    img.src = e.target.result;
-                };
-                reader.onerror = reject;
-                reader.readAsDataURL(file);
-            });
-        }
-
-        // Копирование текста в буфер через execCommand (для совместимости с iframe)
-        function copyToClipboard(text) {
-            const ta = document.createElement('textarea');
-            ta.value = text;
-            ta.style.position = 'fixed';
-            ta.style.left = '-9999px';
-            document.body.appendChild(ta);
-            ta.select();
-            try {
-                document.execCommand('copy');
-                showToast('Ссылка для клиентов скопирована!', 'success');
-            } catch (err) {
-                showToast('Не удалось скопировать ссылку', 'error');
-            }
-            document.body.removeChild(ta);
-        }
-
-        // ------------------------------------------------------------
-        // 5. ИНИЦИАЛИЗАЦИЯ FIREBASE + РЕАЛТАЙМ СИНХРОНИЗАЦИЯ
-        // ------------------------------------------------------------
-        async function initStorage() {
-            // Загружаем демо-данные сразу, чтобы UI не был пустым
-            parts = [...DEMO_PARTS];
-            render();
-
-            try {
-                if (typeof __firebase_config === 'undefined') {
-                    setSyncStatus('local', 'Локальный режим');
-                    return;
-                }
-                const firebaseConfig = JSON.parse(__firebase_config);
-                const app = initializeApp(firebaseConfig);
-                auth = getAuth(app);
-                db = getFirestore(app);
-
-                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                    await signInWithCustomToken(auth, __initial_auth_token);
-                } else {
-                    await signInAnonymously(auth);
-                }
-
-                currentUser = auth.currentUser;
-                if (!currentUser) {
-                    setSyncStatus('local', 'Локальный режим');
-                    return;
-                }
-
-                firebaseReady = true;
-                setSyncStatus('online', 'Онлайн');
-
-                const colRef = collection(db, 'artifacts', appId, 'public', 'data', 'parts');
-                onSnapshot(colRef, async (snapshot) => {
-                    if (snapshot.empty) {
-                        // Автоматически загружаем демо-запчасти в пустую базу при первом старте
-                        parts = [...DEMO_PARTS];
-                        render();
-                        btnResetDemo.classList.remove('hidden');
-                        return;
-                    }
-                    const loaded = [];
-                    snapshot.forEach(docSnap => {
-                        loaded.push({ id: docSnap.id, ...docSnap.data() });
-                    });
-                    // Сортировка в памяти (без сложных запросов Firestore)
-                    loaded.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
-                    parts = loaded;
-                    btnResetDemo.classList.add('hidden');
-                    render();
-                }, (error) => {
-                    console.error('Firestore snapshot error:', error);
-                    setSyncStatus('local', 'Локальный кэш');
-                });
-            } catch (err) {
-                console.error('Firebase init error:', err);
-                setSyncStatus('local', 'Локальный режим');
-            }
-        }
-
-        async function savePartToDb(partObj) {
-            const existingIdx = parts.findIndex(p => p.id === partObj.id);
-            if (existingIdx >= 0) {
-                parts[existingIdx] = partObj;
-            } else {
-                parts.unshift(partObj);
-            }
-            render();
-
-            if (firebaseReady && currentUser) {
-                try {
-                    const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'parts', partObj.id);
-                    await setDoc(docRef, partObj);
-                } catch (err) {
-                    console.error('Save error:', err);
-                    showToast('Сохранено локально (ошибка сети)', 'error');
-                }
-            }
-        }
-
-        async function deletePartFromDb(partId) {
-            parts = parts.filter(p => p.id !== partId);
-            render();
-
-            if (firebaseReady && currentUser) {
-                try {
-                    const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'parts', partId);
-                    await deleteDoc(docRef);
-                } catch (err) {
-                    console.error('Delete error:', err);
-                    showToast('Ошибка удаления в облаке', 'error');
-                }
-            }
-        }
-
-        // ------------------------------------------------------------
-        // 6. ОТРИСОВКА ИНТЕРФЕЙСА
-        // ------------------------------------------------------------
-        function updateModeUI() {
-            const isClient = appMode === 'client';
-
-            if (isClient) {
-                btnModeClient.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-blue-600 text-white shadow';
-                btnModeWarehouse.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-400 hover:text-white';
-                warehouseStats.classList.add('hidden');
-                warehouseActions.classList.add('hidden');
-                btnCopyClientLink.classList.add('hidden');
-                clientContactButtons.classList.remove('hidden');
-                searchInput.placeholder = 'Введите OEM-номер (A221...), артикул (SV-1001) или название';
-                footerModeLabel.textContent = 'Режим: Каталог для клиентов';
-            } else {
-                btnModeWarehouse.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-blue-600 text-white shadow';
-                btnModeClient.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-400 hover:text-white';
-                warehouseStats.classList.remove('hidden');
-                warehouseActions.classList.remove('hidden');
-                btnCopyClientLink.classList.remove('hidden');
-                clientContactButtons.classList.add('hidden');
-                searchInput.placeholder = 'Поиск по OEM-номеру (A003...), артикулу (SV-1001), названию или месту на складе...';
-                footerModeLabel.textContent = 'Режим: Склад / Управление';
-            }
-            render();
-        }
-
-        function render() {
-            const isClient = appMode === 'client';
-
-            // Сводка склада
-            let usedCount = 0;
-            let newCount = 0;
-            let totalCost = 0;
-            let totalPrice = 0;
-            for (const p of parts) {
-                if (p.condition === 'new') newCount++;
-                else usedCount++;
-                totalCost += Number(p.costPrice) || 0;
-                totalPrice += Number(p.salePrice) || 0;
-            }
-            statTotalCount.textContent = parts.length;
-            statUsedCount.textContent = usedCount;
-            statNewCount.textContent = newCount;
-            statTotalCost.textContent = formatRub(totalCost);
-            statTotalPrice.textContent = formatRub(totalPrice);
-            statTotalMargin.textContent = formatRub(totalPrice - totalCost);
-
-            // Фильтрация
-            const q = searchQuery.trim().toLowerCase();
-            const filtered = parts.filter(p => {
-                if (activeTab !== 'all' && p.condition !== activeTab) return false;
-                if (!q) return true;
-                const haystack = [
-                    p.name,
-                    p.oem,
-                    p.sku,
-                    p.note,
-                    isClient ? '' : p.location // В клиентском поиске не ищем по месту на складе
-                ].join(' ').toLowerCase();
-                return haystack.includes(q);
-            });
-
-            resultsCount.textContent = `Найдено позиций: ${filtered.length}`;
-
-            if (filtered.length === 0) {
-                partsGrid.innerHTML = '';
-                emptyState.classList.remove('hidden');
-                return;
-            }
-            emptyState.classList.add('hidden');
-
-            partsGrid.innerHTML = filtered.map(p => {
-                const isNew = p.condition === 'new';
-                const badgeClass = isNew
-                    ? 'bg-blue-500/20 text-blue-300 border-blue-500/40'
-                    : 'bg-amber-500/20 text-amber-300 border-amber-500/40';
-                const badgeLabel = isNew ? 'НОВАЯ' : 'Б/У';
-                const margin = (Number(p.salePrice) || 0) - (Number(p.costPrice) || 0);
-
-                const photoHtml = p.photo
-                    ? `<img src="${escapeHtml(p.photo)}" alt="${escapeHtml(p.name)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">`
-                    : `<div class="w-full h-full flex flex-col items-center justify-center text-slate-600 bg-slate-900/80">
-                            <svg viewBox="0 0 100 100" class="w-12 h-12 opacity-40 mb-1" fill="none" stroke="currentColor" stroke-width="4">
-                                <circle cx="50" cy="50" r="44"></circle>
-                                <path d="M50 6 L50 50 L88 72 M50 50 L12 72" stroke-width="4.5" stroke-linecap="round"></path>
-                            </svg>
-                            <span class="text-[11px] font-medium">Без фото</span>
-                       </div>`;
-
-                const adminInfoHtml = isClient ? '' : `
-                    <div class="mt-3 pt-2.5 border-t border-slate-700/70 space-y-1.5 text-xs">
-                        <div class="flex items-center justify-between text-slate-400">
-                            <span>Закуп: <strong class="text-slate-200">${formatRub(p.costPrice)}</strong></span>
-                            <span>Маржа: <strong class="${margin >= 0 ? 'text-emerald-400' : 'text-red-400'}">${margin >= 0 ? '+' : ''}${formatRub(margin)}</strong></span>
-                        </div>
-                        <div class="flex items-center gap-1.5 text-slate-300">
-                            <svg class="w-3.5 h-3.5 text-blue-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
-                            </svg>
-                            <span class="truncate">${escapeHtml(p.location || 'Место не указано')}</span>
-                        </div>
-                    </div>
-                `;
-
-                const adminActionsHtml = isClient ? '' : `
-                    <div class="mt-3 pt-2.5 border-t border-slate-700/70 grid grid-cols-3 gap-1.5">
-                        <button data-action="sticker" data-id="${escapeHtml(p.id)}"
-                            class="inline-flex items-center justify-center gap-1 py-2 px-2 rounded-lg bg-blue-600/20 hover:bg-blue-600/35 border border-blue-500/30 text-[11px] font-semibold text-blue-300 transition-colors">
-                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
-                            </svg>
-                            Стикер
-                        </button>
-                        <button data-action="edit" data-id="${escapeHtml(p.id)}"
-                            class="inline-flex items-center justify-center gap-1 py-2 px-2 rounded-lg bg-slate-700/60 hover:bg-slate-700 border border-slate-600 text-[11px] font-semibold text-slate-200 transition-colors">
-                            Изм.
-                        </button>
-                        <button data-action="delete" data-id="${escapeHtml(p.id)}"
-                            class="inline-flex items-center justify-center gap-1 py-2 px-2 rounded-lg bg-red-500/10 hover:bg-red-500/25 border border-red-500/30 text-[11px] font-semibold text-red-300 transition-colors">
-                            Удал.
-                        </button>
-                    </div>
-                `;
-
-                return `
-                    <article class="group bg-slate-800/80 border border-slate-700/80 hover:border-blue-500/50 rounded-2xl overflow-hidden flex flex-col transition-all shadow-lg shadow-black/20">
-                        <!-- Фото -->
-                        <div class="relative h-44 bg-slate-900 overflow-hidden">
-                            ${photoHtml}
-                            <div class="absolute top-2.5 left-2.5 flex items-center gap-1.5">
-                                <span class="px-2 py-0.5 rounded-md text-[10px] font-bold border ${badgeClass} backdrop-blur-sm">
-                                    ${badgeLabel}
-                                </span>
-                                <span class="px-2 py-0.5 rounded-md text-[10px] font-bold font-mono bg-slate-950/85 text-white border border-slate-700 backdrop-blur-sm">
-                                    ${escapeHtml(p.sku)}
-                                </span>
-                            </div>
-                        </div>
-
-                        <!-- Контент карточки -->
-                        <div class="p-4 flex-1 flex flex-col">
-                            <h3 class="text-sm sm:text-[15px] font-bold text-white leading-snug line-clamp-2">
-                                ${escapeHtml(p.name)}
-                            </h3>
-                            <p class="mt-1.5 text-xs font-mono text-blue-400 font-semibold">
-                                OEM: ${escapeHtml(p.oem)}
-                            </p>
-                            ${p.note ? `<p class="mt-1.5 text-xs text-slate-400 line-clamp-2">${escapeHtml(p.note)}</p>` : ''}
-
-                            <div class="mt-auto pt-3 flex items-baseline justify-between">
-                                <span class="text-xs text-slate-400">Цена:</span>
-                                <span class="text-lg font-extrabold text-white">${formatRub(p.salePrice)}</span>
-                            </div>
-
-                            ${adminInfoHtml}
-                            ${adminActionsHtml}
-                        </div>
-                    </article>
-                `;
-            }).join('');
-        }
-
-        // ------------------------------------------------------------
-        // 7. ОБРАБОТЧИКИ СОБЫТИЙ
-        // ------------------------------------------------------------
-        btnModeWarehouse.addEventListener('click', () => {
-            appMode = 'warehouse';
-            updateModeUI();
-        });
-        btnModeClient.addEventListener('click', () => {
-            appMode = 'client';
-            updateModeUI();
-        });
-
-        function handleCopyClientLink() {
-            const url = new URL(window.location.href);
-            url.searchParams.set('mode', 'client');
-            copyToClipboard(url.toString());
-        }
-        btnCopyClientLink.addEventListener('click', handleCopyClientLink);
-        btnCopyLinkMobile.addEventListener('click', handleCopyClientLink);
-
-        document.getElementById('btn-max-contact').addEventListener('click', () => {
-            showToast('Связь через Max: @svautozap_mb');
-        });
-
-        // Вкладки
-        document.querySelectorAll('.tab-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-                activeTab = btn.dataset.tab;
-                document.querySelectorAll('.tab-btn').forEach(b => {
-                    b.className = 'tab-btn px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-400 hover:text-white';
-                });
-                btn.className = 'tab-btn px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-blue-600 text-white';
-                render();
-            });
-        });
-
-        // Поиск
-        searchInput.addEventListener('input', (e) => {
-            searchQuery = e.target.value;
-            btnClearSearch.classList.toggle('hidden', !searchQuery);
-            render();
-        });
-        btnClearSearch.addEventListener('click', () => {
-            searchQuery = '';
-            searchInput.value = '';
-            btnClearSearch.classList.add('hidden');
-            render();
-        });
-
-        // Загрузка демо-базы в Firestore
-        btnResetDemo.addEventListener('click', async () => {
-            for (const p of DEMO_PARTS) {
-                await savePartToDb({ ...p, updatedAt: Date.now() });
-            }
-            showToast('Демо-база загружена!', 'success');
-        });
-
-        // Модалка добавления / редактирования
-        function openPartModal(part = null) {
-            partForm.reset();
-            currentPhotoData = '';
-            if (part) {
-                modalTitle.textContent = 'Редактировать запчасть';
-                fieldId.value = part.id;
-                const radio = partForm.querySelector(`input[name="condition"][value="${part.condition === 'new' ? 'new' : 'used'}"]`);
-                if (radio) radio.checked = true;
-                fieldName.value = part.name || '';
-                fieldOem.value = part.oem || '';
-                fieldSku.value = part.sku || '';
-                fieldCost.value = part.costPrice ?? 0;
-                fieldPrice.value = part.salePrice ?? '';
-                fieldLocation.value = part.location || '';
-                fieldNote.value = part.note || '';
-                currentPhotoData = part.photo || '';
-            } else {
-                modalTitle.textContent = 'Добавить запчасть';
-                fieldId.value = '';
-                fieldSku.value = generateNextSku();
-            }
-            updatePhotoPreview();
-            partModal.classList.remove('hidden');
-        }
-
-        function updatePhotoPreview() {
-            if (currentPhotoData) {
-                photoPreview.src = currentPhotoData;
-                photoPreview.classList.remove('hidden');
-                photoPlaceholderIcon.classList.add('hidden');
-                btnRemovePhoto.classList.remove('hidden');
-            } else {
-                photoPreview.src = '';
-                photoPreview.classList.add('hidden');
-                photoPlaceholderIcon.classList.remove('hidden');
-                btnRemovePhoto.classList.add('hidden');
-            }
-        }
-
-        document.getElementById('btn-open-add-modal').addEventListener('click', () => openPartModal(null));
-        document.getElementById('btn-close-part-modal').addEventListener('click', () => partModal.classList.add('hidden'));
-        document.getElementById('btn-cancel-part-modal').addEventListener('click', () => partModal.classList.add('hidden'));
-
-        fieldPhoto.addEventListener('change', async (e) => {
-            const file = e.target.files?.[0];
-            if (!file) return;
-            try {
-                currentPhotoData = await compressImageFile(file, 600, 0.72);
-                updatePhotoPreview();
-                showToast('Фото сжато и готово к сохранению', 'success');
-            } catch (err) {
-                showToast('Не удалось обработать фото', 'error');
-            }
-            e.target.value = '';
-        });
-
-        btnRemovePhoto.addEventListener('click', () => {
-            currentPhotoData = '';
-            updatePhotoPreview();
-        });
-
-        partForm.addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const id = fieldId.value || `part-${Date.now()}`;
-            const condition = partForm.querySelector('input[name="condition"]:checked')?.value || 'used';
-            const partObj = {
-                id,
-                condition,
-                name: fieldName.value.trim(),
-                oem: fieldOem.value.trim().toUpperCase(),
-                sku: fieldSku.value.trim().toUpperCase() || generateNextSku(),
-                costPrice: Number(fieldCost.value) || 0,
-                salePrice: Number(fieldPrice.value) || 0,
-                location: fieldLocation.value.trim(),
-                note: fieldNote.value.trim(),
-                photo: currentPhotoData,
-                updatedAt: Date.now()
-            };
-            await savePartToDb(partObj);
-            partModal.classList.add('hidden');
-            showToast(fieldId.value ? 'Запчасть обновлена' : 'Запчасть добавлена на склад', 'success');
-        });
-
-        // Действия на карточках (Стикер / Редактировать / Удалить)
-        partsGrid.addEventListener('click', (e) => {
-            const btn = e.target.closest('button[data-action]');
-            if (!btn) return;
-            const action = btn.dataset.action;
-            const id = btn.dataset.id;
-            const part = parts.find(p => p.id === id);
-            if (!part) return;
-
-            if (action === 'edit') {
-                openPartModal(part);
-            } else if (action === 'sticker') {
-                openStickerModal(part);
-            } else if (action === 'delete') {
-                deleteTargetId = id;
-                confirmText.textContent = `Удалить «${part.name}» (${part.sku}) со склада?`;
-                confirmModal.classList.remove('hidden');
-            }
-        });
-
-        // Модалка стикера
-        function openStickerModal(part) {
-            stBadge.textContent = part.condition === 'new' ? '[НОВАЯ]' : '[Б/У]';
-            stSku.textContent = part.sku || 'SV-1001';
-            stName.textContent = part.name || '';
-            stOem.textContent = `OEM: ${part.oem || '-'}`;
-            stLoc.textContent = part.location || 'Склад';
-            renderBarcodeSvg(stBarcode, part.sku || 'SV-1001');
-            stickerModal.classList.remove('hidden');
-        }
-        document.getElementById('btn-close-sticker-modal').addEventListener('click', () => stickerModal.classList.add('hidden'));
-        document.getElementById('btn-cancel-sticker').addEventListener('click', () => stickerModal.classList.add('hidden'));
-        document.getElementById('btn-do-print').addEventListener('click', () => {
-            window.print();
-        });
-
-        // Подтверждение удаления
-        document.getElementById('btn-confirm-cancel').addEventListener('click', () => {
-            deleteTargetId = null;
-            confirmModal.classList.add('hidden');
-        });
-        document.getElementById('btn-confirm-ok').addEventListener('click', async () => {
-            if (deleteTargetId) {
-                await deletePartFromDb(deleteTargetId);
-                showToast('Запчасть удалена', 'success');
-            }
-            deleteTargetId = null;
-            confirmModal.classList.add('hidden');
-        });
-
-        // Старт
-        updateModeUI();
-        initStorage();
-    </script>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function openPartModal(part = null) {
+      if (!isAdmin) return;
+      const parts = loadParts();
+      document.getElementById("modalTitle").textContent = part ? "Редактировать запчасть" : "Добавить запчасть";
+      document.getElementById("partId").value = part ? part.id : "";
+      document.getElementById("condition").value = part ? part.condition : "used";
+      document.getElementById("sku").value = part ? part.sku : nextSku(parts);
+      document.getElementById("name").value = part ? part.name : "";
+      document.getElementById("oem").value = part ? part.oem : "";
+      document.getElementById("location").value = part ? part.location : "";
+      document.getElementById("buyPrice").value = part ? part.buyPrice : "";
+      document.getElementById("sellPrice").value = part ? part.sellPrice : "";
+      document.getElementById("photoInput").value = "";
+      currentPhotoData = part ? (part.photo || "") : "";
+      document.getElementById("partModal").classList.add("open");
+    }
+
+    window.editPart = (id) => {
+      if (!isAdmin) return;
+      const part = loadParts().find(p => p.id === id);
+      if (part) openPartModal(part);
+    };
+
+    window.deletePart = (id) => {
+      if (!isAdmin || !confirm("Удалить позицию со склада?")) return;
+      saveParts(loadParts().filter(p => p.id !== id));
+      render();
+    };
+
+    window.openSticker = (id) => {
+      if (!isAdmin) return;
+      const p = loadParts().find(item => item.id === id);
+      if (!p) return;
+      document.getElementById("stSku").textContent = p.sku;
+      document.getElementById("stMeta").textContent = `[${p.condition === "new" ? "НОВАЯ" : "Б/У"}] OEM: ${p.oem}`;
+      document.getElementById("stLoc").textContent = `Место: ${p.location}`;
+      document.getElementById("stickerModal").classList.add("open");
+    };
+
+    document.getElementById("photoInput").addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      if (file) currentPhotoData = await compressImage(file);
+    });
+
+    document.getElementById("partForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!isAdmin) return;
+      const parts = loadParts();
+      const id = document.getElementById("partId").value || String(Date.now());
+      const item = {
+        id,
+        condition: document.getElementById("condition").value,
+        sku: document.getElementById("sku").value.trim(),
+        name: document.getElementById("name").value.trim(),
+        oem: document.getElementById("oem").value.trim().toUpperCase(),
+        location: document.getElementById("location").value.trim(),
+        buyPrice: Number(document.getElementById("buyPrice").value || 0),
+        sellPrice: Number(document.getElementById("sellPrice").value || 0),
+        photo: currentPhotoData
+      };
+      const idx = parts.findIndex(p => p.id === id);
+      if (idx >= 0) parts[idx] = item;
+      else parts.unshift(item);
+      saveParts(parts);
+      document.getElementById("partModal").classList.remove("open");
+      render();
+    });
+
+    document.getElementById("logoutAdminBtn").addEventListener("click", () => {
+      sessionStorage.removeItem(AUTH_KEY);
+      isAdmin = false;
+      history.replaceState({}, "", window.location.pathname);
+      render();
+    });
+
+    document.getElementById("addPartBtn").addEventListener("click", () => openPartModal());
+    document.getElementById("closePartModal").addEventListener("click", () => document.getElementById("partModal").classList.remove("open"));
+    document.getElementById("closeStickerModal").addEventListener("click", () => document.getElementById("stickerModal").classList.remove("open"));
+    document.getElementById("searchInput").addEventListener("input", render);
+
+    document.querySelectorAll(".tabs button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tabs button").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeCondition = btn.dataset.cond;
+        render();
+      });
+    });
+
+    initAuth();
+    render();
+  </script>
 </body>
 </html>
