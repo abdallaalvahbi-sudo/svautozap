@@ -283,4 +283,26 @@ Mercedes-Benz</Description>
     <ContactMethod>По телефону и в сообщениях</ContactMethod>
     <Images><Image url="http://svautozap.ru/img/my5nzd61z97e-my5o2pvppmhg.jpg"/><Image url="http://svautozap.ru/img/my5nzd61z97e-my5o2r4g4cun.jpg"/><Image url="http://svautozap.ru/img/my5nzd61z97e-my5o2s0q2ao9.jpg"/></Images>
   </Ad>
+  <Ad>
+    <Id>SV-1013</Id>
+    <Title>Sam блок заданий Mercedes w164 x164</Title>
+    <Description>Контрактный</Description>
+    <Price>30000</Price>
+    <Category>Запчасти и аксессуары</Category>
+    <GoodsType>Запчасти</GoodsType>
+    <ProductType>Для автомобилей</ProductType>
+    <SparePartType>Электрооборудование</SparePartType>
+    <AdType>Товар приобретен на продажу</AdType>
+    <Condition>Б/у</Condition>
+    <Availability>В наличии</Availability>
+    <Brand>Mercedes-Benz</Brand>
+    <OEM>1644404301</OEM>
+    <Originality>Оригинал</Originality>
+    <Quantity>1</Quantity>
+    <Address>г.Каспийск Ул.Ермака д.67</Address>
+    <ManagerName>svAUTOZAP</ManagerName>
+    <ContactPhone>+79898628851</ContactPhone>
+    <ContactMethod>По телефону и в сообщениях</ContactMethod>
+    <Images><Image url="http://svautozap.ru/img/my5o3ay22wpj-my5o7sr7t9vz.jpg"/><Image url="http://svautozap.ru/img/my5o3ay22wpj-my5o7tzqanc4.jpg"/><Image url="http://svautozap.ru/img/my5o3ay22wpj-my5o7uz2z9w9.jpg"/></Images>
+  </Ad>
 </Ads>
