@@ -528,4 +528,26 @@ Mercedes-Benz</Description>
     <ContactMethod>По телефону и в сообщениях</ContactMethod>
     <Images><Image url="http://svautozap.ru/img/my5sark7goq9-my5seb0smcfv.jpg"/><Image url="http://svautozap.ru/img/my5sark7goq9-my5sec9bd3ho.jpg"/></Images>
   </Ad>
+  <Ad>
+    <Id>SV-1024</Id>
+    <Title>Блоку управления багажника Mercedes w221</Title>
+    <Description>Оригинал б/у</Description>
+    <Price>4700</Price>
+    <Category>Запчасти и аксессуары</Category>
+    <GoodsType>Запчасти</GoodsType>
+    <ProductType>Для автомобилей</ProductType>
+    <SparePartType>Электрооборудование</SparePartType>
+    <AdType>Товар приобретен на продажу</AdType>
+    <Condition>Б/у</Condition>
+    <Availability>В наличии</Availability>
+    <Brand>Mercedes-Benz</Brand>
+    <OEM>2218703995</OEM>
+    <Originality>Оригинал</Originality>
+    <Quantity>1</Quantity>
+    <Address>г.Каспийск Ул.Ермака д.67</Address>
+    <ManagerName>svAUTOZAP</ManagerName>
+    <ContactPhone>+79898628851</ContactPhone>
+    <ContactMethod>По телефону и в сообщениях</ContactMethod>
+    <Images><Image url="http://svautozap.ru/img/my5seubgmyrl-my5siajifvun.jpg"/><Image url="http://svautozap.ru/img/my5seubgmyrl-my5sibj7s4ul.jpg"/></Images>
+  </Ad>
 </Ads>
