@@ -239,4 +239,26 @@ Mercedes-Benz</Description>
     <ContactMethod>По телефону и в сообщениях</ContactMethod>
     <Images><Image url="http://svautozap.ru/img/my5ntadhmo8a-my5nvnckxd9d.jpg"/><Image url="http://svautozap.ru/img/my5ntadhmo8a-my5nvoc921ud.jpg"/><Image url="http://svautozap.ru/img/my5ntadhmo8a-my5nvpbqgaeq.jpg"/></Images>
   </Ad>
+  <Ad>
+    <Id>SV-1011</Id>
+    <Title>Эбу Mercedes m276</Title>
+    <Description>Снят с японского распила Mercedes w218 m276 3.5</Description>
+    <Price>35000</Price>
+    <Category>Запчасти и аксессуары</Category>
+    <GoodsType>Запчасти</GoodsType>
+    <ProductType>Для автомобилей</ProductType>
+    <SparePartType>Электрооборудование</SparePartType>
+    <AdType>Товар приобретен на продажу</AdType>
+    <Condition>Б/у</Condition>
+    <Availability>В наличии</Availability>
+    <Brand>Bosch</Brand>
+    <OEM>2769004700</OEM>
+    <Originality>Оригинал</Originality>
+    <Quantity>1</Quantity>
+    <Address>г.Каспийск Ул.Ермака д.67</Address>
+    <ManagerName>svAUTOZAP</ManagerName>
+    <ContactPhone>+79898628851</ContactPhone>
+    <ContactMethod>По телефону и в сообщениях</ContactMethod>
+    <Images><Image url="http://svautozap.ru/img/my5nvt6a5w4o-my5nyr04eih0.jpg"/><Image url="http://svautozap.ru/img/my5nvt6a5w4o-my5nys1w5u8j.jpg"/></Images>
+  </Ad>
 </Ads>
