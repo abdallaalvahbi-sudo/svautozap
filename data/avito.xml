@@ -461,4 +461,26 @@ Mercedes-Benz</Description>
     <ContactMethod>По телефону и в сообщениях</ContactMethod>
     <Images><Image url="http://svautozap.ru/img/my5rsilepvez-my5s1jrbwudw.jpg"/><Image url="http://svautozap.ru/img/my5rsilepvez-my5s1l2n9802.jpg"/><Image url="http://svautozap.ru/img/my5rsilepvez-my5s1mkc5cdj.jpg"/></Images>
   </Ad>
+  <Ad>
+    <Id>SV-1021</Id>
+    <Title>Дмрв Mercedes m112</Title>
+    <Description>Оригинал б/у</Description>
+    <Price>7500</Price>
+    <Category>Запчасти и аксессуары</Category>
+    <GoodsType>Запчасти</GoodsType>
+    <ProductType>Для автомобилей</ProductType>
+    <SparePartType>Электрооборудование</SparePartType>
+    <AdType>Товар приобретен на продажу</AdType>
+    <Condition>Б/у</Condition>
+    <Availability>В наличии</Availability>
+    <Brand>Mercedes-Benz</Brand>
+    <OEM>1120940048</OEM>
+    <Originality>Оригинал</Originality>
+    <Quantity>1</Quantity>
+    <Address>г.Каспийск Ул.Ермака д.67</Address>
+    <ManagerName>svAUTOZAP</ManagerName>
+    <ContactPhone>+79898628851</ContactPhone>
+    <ContactMethod>По телефону и в сообщениях</ContactMethod>
+    <Images><Image url="http://svautozap.ru/img/my5s2jjt5jcu-my5s5tjm0okf.jpg"/><Image url="http://svautozap.ru/img/my5s2jjt5jcu-my5s5ug85uv3.jpg"/><Image url="http://svautozap.ru/img/my5s2jjt5jcu-my5s5w0kfe5d.jpg"/></Images>
+  </Ad>
 </Ads>
