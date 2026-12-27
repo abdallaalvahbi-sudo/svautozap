@@ -483,4 +483,26 @@ Mercedes-Benz</Description>
     <ContactMethod>По телефону и в сообщениях</ContactMethod>
     <Images><Image url="http://svautozap.ru/img/my5s2jjt5jcu-my5s5tjm0okf.jpg"/><Image url="http://svautozap.ru/img/my5s2jjt5jcu-my5s5ug85uv3.jpg"/><Image url="http://svautozap.ru/img/my5s2jjt5jcu-my5s5w0kfe5d.jpg"/></Images>
   </Ad>
+  <Ad>
+    <Id>SV-1022</Id>
+    <Title>Esp блок Mercedes w211 e211</Title>
+    <Description>Контрактный</Description>
+    <Price>5500</Price>
+    <Category>Запчасти и аксессуары</Category>
+    <GoodsType>Запчасти</GoodsType>
+    <ProductType>Для автомобилей</ProductType>
+    <SparePartType>Электрооборудование</SparePartType>
+    <AdType>Товар приобретен на продажу</AdType>
+    <Condition>Б/у</Condition>
+    <Availability>В наличии</Availability>
+    <Brand>Mercedes-Benz</Brand>
+    <OEM>0325456532</OEM>
+    <Originality>Оригинал</Originality>
+    <Quantity>1</Quantity>
+    <Address>г.Каспийск Ул.Ермака д.67</Address>
+    <ManagerName>svAUTOZAP</ManagerName>
+    <ContactPhone>+79898628851</ContactPhone>
+    <ContactMethod>По телефону и в сообщениях</ContactMethod>
+    <Images><Image url="http://svautozap.ru/img/my5s5zrzbf87-my5s8hiyer8e.jpg"/><Image url="http://svautozap.ru/img/my5s5zrzbf87-my5s8ioht8ef.jpg"/></Images>
+  </Ad>
 </Ads>
