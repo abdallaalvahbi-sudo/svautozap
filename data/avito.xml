@@ -909,4 +909,27 @@ W211 1.8 m271</Description>
     <ContactMethod>По телефону и в сообщениях</ContactMethod>
     <Images><Image url="http://svautozap.ru/img/my6c12s2ph2g-my6c3j4ytz1o.jpg"/></Images>
   </Ad>
+  <Ad>
+    <Id>SV-1040</Id>
+    <Title>Салазка бампера Mercedes w221 правый</Title>
+    <Description>Новый 
+Отличное качество</Description>
+    <Price>1000</Price>
+    <Category>Запчасти и аксессуары</Category>
+    <GoodsType>Запчасти</GoodsType>
+    <ProductType>Для автомобилей</ProductType>
+    <SparePartType>Кузов</SparePartType>
+    <AdType>Товар приобретен на продажу</AdType>
+    <Condition>Новое</Condition>
+    <Availability>В наличии</Availability>
+    <Brand>Mercedes-Benz</Brand>
+    <OEM>2218850814</OEM>
+    <Originality>Оригинал</Originality>
+    <Quantity>10</Quantity>
+    <Address>г.Каспийск Ул.Ермака д.67</Address>
+    <ManagerName>svAUTOZAP</ManagerName>
+    <ContactPhone>+79898628851</ContactPhone>
+    <ContactMethod>По телефону и в сообщениях</ContactMethod>
+    <Images><Image url="http://svautozap.ru/img/my6c3wmtr1aa-my6c6nm2zvam.jpg"/></Images>
+  </Ad>
 </Ads>
