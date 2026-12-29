@@ -1356,4 +1356,28 @@ Sv import</Description>
     <ContactMethod>По телефону и в сообщениях</ContactMethod>
     <Images><Image url="http://svautozap.ru/img/my94b5e6p88z-my94f77e6ouy.jpg"/><Image url="http://svautozap.ru/img/my94b5e6p88z-my94f840oq87.jpg"/></Images>
   </Ad>
+  <Ad>
+    <Id>SV-1059</Id>
+    <Title>Голый бампер Mercedes w221 Amg</Title>
+    <Description>Новый Амг 
+Под покраску</Description>
+    <Price>20000</Price>
+    <Category>Запчасти и аксессуары</Category>
+    <GoodsType>Запчасти</GoodsType>
+    <ProductType>Для автомобилей</ProductType>
+    <SparePartType>Кузов</SparePartType>
+    <BodySparePartType>Бампера</BodySparePartType>
+    <AdType>Товар приобретен на продажу</AdType>
+    <Condition>Новое</Condition>
+    <Availability>В наличии</Availability>
+    <Brand>Mercedes-Benz</Brand>
+    <OEM>2218804540</OEM>
+    <Originality>Оригинал</Originality>
+    <Quantity>1</Quantity>
+    <Address>г.Каспийск Ул.Ермака д.67</Address>
+    <ManagerName>svAUTOZAP</ManagerName>
+    <ContactPhone>+79898628851</ContactPhone>
+    <ContactMethod>По телефону и в сообщениях</ContactMethod>
+    <Images><Image url="http://svautozap.ru/img/my94fqwmlqh0-my94t3ljpjdz.jpg"/></Images>
+  </Ad>
 </Ads>
