@@ -1624,4 +1624,28 @@ Sv import</Description>
     <ContactMethod>По телефону и в сообщениях</ContactMethod>
     <Images><Image url="http://svautozap.ru/img/my96n08wz12r-my96qvuv8lt4.jpg"/><Image url="http://svautozap.ru/img/my96n08wz12r-my96qx4aiats.jpg"/></Images>
   </Ad>
+  <Ad>
+    <Id>SV-1070</Id>
+    <Title>Ксеноновая лампа Mercedes</Title>
+    <Description>Ксеноновая лампа 
+Яркость 6000к
+Mercedes-Benz w211 рест w221 w212 w204 w164 x164</Description>
+    <Price>1500</Price>
+    <Category>Запчасти и аксессуары</Category>
+    <GoodsType>Запчасти</GoodsType>
+    <ProductType>Для автомобилей</ProductType>
+    <SparePartType>Автосвет</SparePartType>
+    <AdType>Товар приобретен на продажу</AdType>
+    <Condition>Новое</Condition>
+    <Availability>В наличии</Availability>
+    <Brand>Ledo</Brand>
+    <OEM>n000000004248</OEM>
+    <Originality>Аналог</Originality>
+    <Quantity>2</Quantity>
+    <Address>г.Каспийск Ул.Ермака д.67</Address>
+    <ManagerName>svAUTOZAP</ManagerName>
+    <ContactPhone>+79898628851</ContactPhone>
+    <ContactMethod>По телефону и в сообщениях</ContactMethod>
+    <Images><Image url="http://svautozap.ru/img/my96rhh7kfk5-my96xjns0qj4.jpg"/><Image url="http://svautozap.ru/img/my96rhh7kfk5-my96xku31vvn.jpg"/></Images>
+  </Ad>
 </Ads>
