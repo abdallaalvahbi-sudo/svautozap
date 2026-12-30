@@ -115,7 +115,7 @@ button.ghost,.btn.ghost{box-shadow:inset 0 0 0 1px var(--line)}
 .pill{display:inline-flex;gap:8px;align-items:center;border:1px solid #2a4d9c;border-radius:30px;padding:3px 14px;margin-bottom:14px;font-size:14px}
 .pill i{width:8px;height:8px;border-radius:50%;background:var(--green);animation:pulse 1.6s infinite}
 @keyframes pulse{50%{opacity:.25}}
-.kpi{display:flex;gap:26px;flex-wrap:wrap;margin-top:22px}.kpi b{display:block;font:400 30px "Russo One",sans-serif}.kpi span{color:var(--mut);font-size:13px;text-transform:uppercase}
+.kpi{display:flex;gap:26px;flex-wrap:wrap;margin-top:22px}.kpi b{display:block;font:400 clamp(20px,4vw,30px) "Russo One",sans-serif}.kpi span{color:var(--mut);font-size:13px;text-transform:uppercase}
 .ticker{overflow:hidden;margin:18px 0 0;white-space:nowrap;border-block:1px solid var(--line);padding:7px 0;color:var(--mut);text-transform:uppercase;letter-spacing:2px;font-size:13px}
 .ticker div{display:inline-block;animation:tick 40s linear infinite}@keyframes tick{to{transform:translateX(-50%)}}
 .card{clip-path:none;border-radius:18px;overflow:hidden;border:1px solid #20397a;position:relative;animation:rise .35s both;transition:transform .2s,box-shadow .2s,border-color .2s}
@@ -159,7 +159,7 @@ body>.labels{display:flex!important;flex-wrap:wrap;gap:2mm}
 <h1>Надёжные <span>контрактные<br>и новые</span> запчасти</h1>
 <p>Для Mercedes. Подбор по VIN и OEM, заказ через WhatsApp, MAX или по телефону.</p>
 <div class="row"><button data-act="vin">Подбор по VIN</button><button class="amber" data-act="hints">🔧 Подсказка при ремонте</button></div>
-<div class="kpi" id="kpi" hidden></div>
+<div class="kpi"><div><span>Самовывоз</span><b>г. Каспийск, ул. Ермака, д. 67</b></div></div>
 </section>
 <div class="ticker" aria-hidden="true"><div>Двигатель ◆ Генераторы ◆ Стартеры ◆ Помпы ◆ Насосы ГУР ◆ Катушки ◆ КПП ◆ Подвеска ◆ Кузов ◆ Оптика ◆ Двигатель ◆ Генераторы ◆ Стартеры ◆ Помпы ◆ Насосы ГУР ◆ Катушки ◆ КПП ◆ Подвеска ◆ Кузов ◆ Оптика ◆ </div></div>
 <div class="tabs" id="condTabs"><button data-c="">Все</button><button data-c="Новое">Новые запчасти</button><button data-c="Б/у">Б/у контрактные</button><button data-fav="1">★ Избранное</button></div>
@@ -292,8 +292,7 @@ function renderShop(){
  const q=flt.q.toLowerCase().trim();let list=find(q);
  if(!list.length&&q){list=find(swap(q,EN,RU));if(!list.length)list=find(swap(q,RU,EN))} // забыли переключить раскладку
  $('#chip').innerHTML=flt.chassis?`<button class="amber sm" data-act="nochassis">Кузов ${esc(CHASSIS[flt.chassis])} ✕</button>`:'';
- const stock=PUB.parts.filter(p=>p.qty>0),k=$('#kpi');k.hidden=!stock.length;
- k.innerHTML=`<div><b>${stock.length}</b><span>позиций в наличии</span></div><div><b>${stock.filter(p=>p.cond==='Новое').length}</b><span>новых</span></div><div><b>${stock.filter(p=>p.cond==='Б/у').length}</b><span>контрактных</span></div>`;
+ const stock=PUB.parts.filter(p=>p.qty>0);
  const rec=seen.map(id=>stock.find(p=>p.id===id)).filter(Boolean);
  $('#recent').innerHTML=rec.length?`<h2 class="sec">Вы смотрели</h2><div class="strip">${rec.map(p=>`<button class="ghost sm" data-act="open" data-id="${p.id}">${esc(p.name.slice(0,34))} · ${money(p.price)}</button>`).join('')}</div>`:'';
  list.sort(flt.sort==='cheap'?(a,b)=>a.price-b.price:flt.sort==='exp'?(a,b)=>b.price-a.price:(a,b)=>b.created-a.created);
