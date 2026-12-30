@@ -50,8 +50,8 @@ input,select,textarea{font:400 16px Oswald,sans-serif;color:var(--txt);backgroun
 input:focus,select:focus,textarea:focus{border-color:var(--blue);outline:none;box-shadow:0 0 0 2px rgba(47,140,255,.25)}
 textarea{min-height:90px;resize:vertical}
 input[type=checkbox]{width:auto}
-.filters{display:grid;grid-template-columns:2fr repeat(3,1fr);gap:10px;margin:10px 0 14px}
-@media(max-width:760px){.filters{grid-template-columns:1fr 1fr}.filters input{grid-column:1/-1}}
+.filters{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px;margin:10px 0 14px}
+@media(max-width:760px){.filters{grid-template-columns:1fr 1fr}.filters input,#chip{grid-column:1/-1}}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin:18px 0}
 .tabs button{background:#0d1b3d;box-shadow:inset 0 0 0 1px var(--line)}
 .tabs button.on{background:linear-gradient(180deg,var(--blue),var(--blue2))}
@@ -102,35 +102,77 @@ details>div{padding:0 14px 14px}details p{margin-top:8px}details b{color:var(--b
 video{width:100%;max-height:45vh;background:#000}
 .toast{position:fixed;left:50%;top:16px;transform:translateX(-50%);background:#fff;color:#06102a;padding:12px 20px;z-index:99;font-weight:600;max-width:92%;border-left:6px solid var(--blue);margin:0;border-top:0;border-right:0;border-bottom:0}
 .labels{display:none}
+/* ===== v2 ===== */
+header{position:sticky;top:0;z-index:15}
+#search{padding-bottom:12px}#search input{border-color:#2a4d9c;border-radius:12px;padding:12px 16px}
+.head{padding-top:12px;padding-bottom:10px}
+button,.btn{clip-path:none;border-radius:11px;box-shadow:0 4px 16px rgba(37,99,235,.28)}
+button.ghost,.btn.ghost{box-shadow:inset 0 0 0 1px var(--line)}
+.hero{position:relative;overflow:hidden;margin:20px 0 0;padding:38px 28px;border:1px solid #234188;border-radius:22px;background:linear-gradient(120deg,#0e2150 0,#081330 60%,#050b1a)}
+.hero>*:not(.road){position:relative}
+.road{position:absolute;inset:40% -30% -10%;transform:perspective(260px) rotateX(58deg);transform-origin:top;background:linear-gradient(90deg,rgba(47,140,255,.35) 2px,transparent 2px) 0 0/70px 100%,linear-gradient(rgba(47,140,255,.35) 2px,transparent 2px) 0 0/100% 44px;animation:drive 1.1s linear infinite;-webkit-mask:linear-gradient(transparent,#000);mask:linear-gradient(transparent,#000);opacity:.55}
+@keyframes drive{to{background-position:0 0,0 44px}}
+.pill{display:inline-flex;gap:8px;align-items:center;border:1px solid #2a4d9c;border-radius:30px;padding:3px 14px;margin-bottom:14px;font-size:14px}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--green);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.25}}
+.kpi{display:flex;gap:26px;flex-wrap:wrap;margin-top:22px}.kpi b{display:block;font:400 30px "Russo One",sans-serif}.kpi span{color:var(--mut);font-size:13px;text-transform:uppercase}
+.ticker{overflow:hidden;margin:18px 0 0;white-space:nowrap;border-block:1px solid var(--line);padding:7px 0;color:var(--mut);text-transform:uppercase;letter-spacing:2px;font-size:13px}
+.ticker div{display:inline-block;animation:tick 40s linear infinite}@keyframes tick{to{transform:translateX(-50%)}}
+.card{clip-path:none;border-radius:18px;overflow:hidden;border:1px solid #20397a;position:relative;animation:rise .35s both;transition:transform .2s,box-shadow .2s,border-color .2s}
+.card:hover{border-color:var(--blue);box-shadow:0 18px 40px -14px rgba(47,140,255,.55)}
+.card::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .2s;background:radial-gradient(260px at var(--x,50%) var(--y,0),rgba(90,165,255,.16),transparent 70%)}.card:hover::after{opacity:1}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+.sec{margin:30px 0 12px;font-size:24px;text-transform:uppercase;border-left:6px solid var(--blue);padding-left:12px}
+.strip{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px}.strip button{white-space:nowrap}
+.hacks{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-bottom:28px}
+.hack{background:linear-gradient(160deg,#0f2350,#081230);border:1px solid #1d356f;border-radius:16px;padding:16px}.hack em{font-size:26px;font-style:normal}.hack h3{font-size:16px;margin:6px 0}.hack p{color:var(--mut);font-size:15px}
+.foot{border-top:1px solid var(--line);padding-top:18px;margin-top:20px}.foot b{font-family:"Russo One",sans-serif;color:#fff}.foot span{color:var(--blue)}
+dialog{border-radius:18px}dialog[open]:modal{animation:rise .2s}
+dialog.drawer{margin:0 0 0 auto;height:100%;max-height:100%;width:min(440px,100%);border-radius:18px 0 0 18px}
+dialog.wide{width:min(920px,calc(100% - 16px))}
+.guide{display:grid;grid-template-columns:230px 1fr;gap:14px}.gtabs{display:flex;flex-direction:column;gap:6px}.gtabs button{justify-content:flex-start;text-align:left}.gtabs button.on{background:linear-gradient(180deg,var(--blue),var(--blue2))}
+.gbody{background:#071128;border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0}.gbody h3{margin-bottom:10px}.gbody b{color:var(--blue);font-weight:600}.gbody p{margin-top:10px}
+.chart{display:flex;align-items:flex-end;gap:4px;margin-top:12px}.chart div{flex:1;display:flex;flex-direction:column;align-items:center}.chart i{width:100%;min-height:2px;background:linear-gradient(var(--blue),var(--blue2));border-radius:4px 4px 0 0}.chart span{font-size:11px;color:var(--mut)}
+@media(max-width:700px){.hb,#headCall{display:none}header .brand svg,header .brand img{width:48px;height:48px}.hero{padding:26px 18px}.guide{grid-template-columns:1fr}.gtabs{flex-direction:row;overflow-x:auto}.gtabs button{white-space:nowrap;flex:none}}
+
 @media print{
 body{background:#fff;padding:0;color:#000}body>*{display:none!important}
 body>.labels{display:flex!important;flex-wrap:wrap;gap:2mm}
 .lab{width:58mm;height:40mm;overflow:hidden;text-align:center;page-break-inside:avoid;font:11px/1.2 Arial,sans-serif;padding:1mm}
 .lab svg{width:54mm;height:21mm}
 }
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <header><div class="stripes"></div><div class="wrap head">
 <a class="brand" href="#"><span id="brandIcon"></span><span><div class="logo"><b>sv</b><i>AUTOZAP</i></div><div class="tag">контрактные и новые запчасти</div></span></a>
+<button class="amber hb" data-act="hints">🔧 Ключи</button>
 <a class="btn ghost" id="headCall" href="tel:+79898628851">+7 989 862-88-51</a>
-</div></header>
+</div><div class="wrap" id="search"><input id="fQ" type="search" placeholder="🔎 Название, OEM, кузов, мотор…" aria-label="Поиск"></div></header>
 
 <main class="wrap">
 <div id="client">
 <section class="hero">
-<h1>Запчасти на <span>Mercedes</span><br>без лишних разговоров</h1>
-<p>Новые и контрактные. Подберём по VIN, отложим, отправим.</p>
+<div class="road" aria-hidden="true"></div>
+<div class="pill"><i></i>Отправка по РФ</div>
+<h1>Надёжные <span>контрактные<br>и новые</span> запчасти</h1>
+<p>Для Mercedes. Подбор по VIN и OEM, заказ через WhatsApp, MAX или по телефону.</p>
 <div class="row"><button data-act="vin">Подбор по VIN</button><button class="amber" data-act="hints">🔧 Подсказка при ремонте</button></div>
+<div class="kpi" id="kpi" hidden></div>
 </section>
+<div class="ticker" aria-hidden="true"><div>Двигатель ◆ Генераторы ◆ Стартеры ◆ Помпы ◆ Насосы ГУР ◆ Катушки ◆ КПП ◆ Подвеска ◆ Кузов ◆ Оптика ◆ Двигатель ◆ Генераторы ◆ Стартеры ◆ Помпы ◆ Насосы ГУР ◆ Катушки ◆ КПП ◆ Подвеска ◆ Кузов ◆ Оптика ◆ </div></div>
 <div class="tabs" id="condTabs"><button data-c="">Все</button><button data-c="Новое">Новые запчасти</button><button data-c="Б/у">Б/у контрактные</button><button data-fav="1">★ Избранное</button></div>
 <div class="filters">
-<input id="fQ" type="search" placeholder="Поиск: название, OEM, кузов, мотор" aria-label="Поиск">
+<div class="row" id="chip"></div>
 <select id="fCat" aria-label="Раздел"></select>
 <select id="fSort" aria-label="Сортировка"><option value="new">Сначала новые</option><option value="cheap">Дешевле</option><option value="exp">Дороже</option></select>
 </div>
 <div class="grid" id="grid"></div>
+<div id="recent"></div>
+<h2 class="sec">Лайфхаки мастера</h2>
+<div class="hacks" id="hacks"></div>
+<p class="note foot"><b>sv<span>AUTOZAP</span></b> · +7 989 862-88-51 · © 2026</p>
 <p class="note">svAUTOZAP — независимый магазин, не является официальным дилером Mercedes-Benz. Информация на сайте не является публичной офертой.</p>
 </div>
 <div id="adm" hidden></div>
@@ -153,6 +195,8 @@ body>.labels{display:flex!important;flex-wrap:wrap;gap:2mm}
 </script>
 <script>
 'use strict';
+/* по http не работает вход: сразу переходим на https */
+if(location.protocol==='http:'&&!/^(localhost|127\.)/.test(location.hostname))location.replace('https:'+location.href.slice(5));
 /* ===== Основные настройки ===== */
 const ADMIN_CODE = 'sv6264';
 const PASS_HASH = '531d887c57c5b8cbd4be4a53963c343bdaa9c0d493a8bc492bc7ba796ae95573';
@@ -183,6 +227,24 @@ const HINTS = [
  ['Тормозные колодки и диски','<b>Ключи:</b> головки 13, 15, 18, Torx T30/T40/T50, утапливатель поршня.<p class="warn">На W211 (дорестайл), R230 и других с системой SBC её обязательно отключить диагностикой до работ: суппорт может сработать и травмировать пальцы.</p>']
 ];
 
+const HACKS = [
+ ['📸','Сфотографируйте до разборки','Разъёмы, трубки и схему ремня. При сборке не придётся гадать.'],
+ ['📦','Болты в картон','Проткните картонку по схеме узла и ставьте болты на свои места: длина у них часто разная.'],
+ ['💧','Прикипевшее — заранее','Смочите резьбу проникающей смазкой за несколько часов до работы. Ремень и ролики берегите от брызг.'],
+ ['🔍','Сверьте старую и новую','Номер, разъём, крепёжные уши, число ручьёв шкива — до установки, а не после.'],
+ ['🔋','Перед снятием клеммы','Узнайте код магнитолы. После подключения могут понадобиться обучение стёкол и датчика руля.'],
+ ['💻','Электронные блоки','Многие блоки Mercedes после замены требуют кодирования или привязки. Уточните это до покупки.'],
+ ['🧊','Только холодный мотор','Крышку системы охлаждения на горячем двигателе не открывают.'],
+ ['🧾','Старую деталь не выбрасывайте','Пока машина не заведётся и не проедет: пригодится для сравнения.']
+];
+const CHASSIS = {117:'CLA C117',156:'GLA X156',163:'ML W163',164:'ML / GL 164',166:'ML / GLE / GL 166',169:'A W169',170:'SLK R170',171:'SLK R171',172:'SLK R172',176:'A W176',202:'C W202',203:'C W203',204:'C / GLK 204',205:'C W205',207:'E купе 207',209:'CLK 209',210:'E W210',211:'E W211',212:'E W212',213:'E W213',215:'CL C215',216:'CL C216',217:'S купе 217',218:'CLS 218',219:'CLS C219',220:'S W220',221:'S W221',222:'S W222',230:'SL R230',231:'SL R231',245:'B W245',246:'B W246',251:'R W251',253:'GLC X253',463:'G W463',639:'Vito / Viano 639',447:'Vito / V 447',906:'Sprinter 906',907:'Sprinter 907'};
+function decodeVin(v){v=v.toUpperCase().replace(/[^A-Z0-9]/g,'');if(v.length!==17||!/^(WDB|WDD|WDC|WDF|W1K|W1N|W1V)/.test(v))return null;const code=v.slice(3,6);return CHASSIS[code]?{code,name:CHASSIS[code]}:null}
+const EN="qwertyuiop[]asdfghjkl;'zxcvbnm,.`", RU="йцукенгшщзхъфывапролджэячсмитьбюё";
+const swap=(t,a,b)=>[...t].map(c=>{const i=a.indexOf(c);return i<0?c:b[i]}).join('');
+const HINT_KEYS=[/помп|водян/,/гур/,/генератор/,/стартер/,/катушк|свеч/,/ремень|натяжит|ролик/,/термостат/,/компрессор кондиц/,/радиатор|вентилятор/,/колодк|тормозн/];
+const hintFor=p=>{const i=HINT_KEYS.findIndex(r=>r.test((p.name+' '+(p.sub||'')).toLowerCase()));return i<0?0:i+1};
+function beep(){try{const a=beep.a||=new AudioContext(),o=a.createOscillator(),g=a.createGain();o.frequency.value=1400;g.gain.value=.08;o.connect(g).connect(a.destination);o.start();o.stop(a.currentTime+.1)}catch{}}
+
 /* ===== Утилиты ===== */
 const $ = (s,el=document)=>el.querySelector(s);
 const $$ = (s,el=document)=>[...el.querySelectorAll(s)];
@@ -205,7 +267,7 @@ const blank = ()=>({rev:0,seq:1000,parts:[],sales:[],settings:{...DEFAULTS}});
 let S = blank();               // полные данные админа
 let PUB = {parts:[],settings:{...DEFAULTS}}; // то, что видят клиенты
 let admin = false, dirty = false, baseRev = 0;
-let cart = store.get('cart',[]), favs = store.get('favs',[]);
+let cart = store.get('cart',[]), favs = store.get('favs',[]), seen = store.get('seen',[]);
 let flt = {q:'',cond:'',cat:'',sort:'new',fav:false};
 const cfg = ()=>({...DEFAULTS,...(admin?S.settings:PUB.settings)});
 let ver = 0; // счётчик правок
@@ -219,14 +281,21 @@ async function copy(t){try{await navigator.clipboard.writeText(t);return true}ca
 function openMax(text){const c=cfg();copy(text||c.phone).then(ok=>toast(ok?(text?'Текст заказа скопирован — вставьте его в чат MAX':'Номер скопирован: '+c.phoneView):'Наш номер в MAX: '+c.phoneView,6000));
  window.open(c.maxLink||'https://max.ru','_blank','noopener')}
 
-function render(){header();document.body.classList.toggle('admin',admin);$('#client').hidden=admin;$('#float').hidden=admin;$('#adm').hidden=!admin;admin?renderAdmin():renderShop()}
+function render(){header();document.body.classList.toggle('admin',admin);$('#search').hidden=admin;$('#client').hidden=admin;$('#float').hidden=admin;$('#adm').hidden=!admin;admin?renderAdmin():renderShop()}
 
 function renderShop(){
  const cats=[...new Set(PUB.parts.map(p=>p.category))];
  $('#fCat').innerHTML='<option value="">Все разделы</option>'+cats.map(c=>`<option ${flt.cat===c?'selected':''}>${esc(c)}</option>`).join('');
- const q=flt.q.toLowerCase().trim().split(/\s+/).filter(Boolean);
- let list=PUB.parts.filter(p=>p.qty>0&&(!flt.cond||p.cond===flt.cond)&&(!flt.cat||p.category===flt.cat)&&(!flt.fav||favs.includes(p.id))&&
-  q.every(w=>[p.name,p.art,p.oem,p.cross,p.make,p.model,p.body,p.engine,p.brand,p.sub].join(' ').toLowerCase().includes(w)));
+ const chassis=flt.chassis&&new RegExp('(^|\\D)'+flt.chassis+'(\\D|$)');
+ const find=text=>{const q=text.split(/\s+/).filter(Boolean);return PUB.parts.filter(p=>p.qty>0&&(!flt.cond||p.cond===flt.cond)&&(!flt.cat||p.category===flt.cat)&&(!flt.fav||favs.includes(p.id))&&
+  (!chassis||chassis.test([p.name,p.model,p.body].join(' ')))&&q.every(w=>[p.name,p.art,p.oem,p.cross,p.make,p.model,p.body,p.engine,p.brand,p.sub].join(' ').toLowerCase().includes(w)))};
+ const q=flt.q.toLowerCase().trim();let list=find(q);
+ if(!list.length&&q){list=find(swap(q,EN,RU));if(!list.length)list=find(swap(q,RU,EN))} // забыли переключить раскладку
+ $('#chip').innerHTML=flt.chassis?`<button class="amber sm" data-act="nochassis">Кузов ${esc(CHASSIS[flt.chassis])} ✕</button>`:'';
+ const stock=PUB.parts.filter(p=>p.qty>0),k=$('#kpi');k.hidden=!stock.length;
+ k.innerHTML=`<div><b>${stock.length}</b><span>позиций в наличии</span></div><div><b>${stock.filter(p=>p.cond==='Новое').length}</b><span>новых</span></div><div><b>${stock.filter(p=>p.cond==='Б/у').length}</b><span>контрактных</span></div>`;
+ const rec=seen.map(id=>stock.find(p=>p.id===id)).filter(Boolean);
+ $('#recent').innerHTML=rec.length?`<h2 class="sec">Вы смотрели</h2><div class="strip">${rec.map(p=>`<button class="ghost sm" data-act="open" data-id="${p.id}">${esc(p.name.slice(0,34))} · ${money(p.price)}</button>`).join('')}</div>`:'';
  list.sort(flt.sort==='cheap'?(a,b)=>a.price-b.price:flt.sort==='exp'?(a,b)=>b.price-a.price:(a,b)=>b.created-a.created);
  $$('#condTabs button').forEach(b=>b.classList.toggle('on',b.dataset.fav?flt.fav:!flt.fav&&b.dataset.c===flt.cond));
  $('#grid').innerHTML=list.map(card).join('')||`<div class="empty"><h3>${PUB.parts.length?'Ничего не найдено':'Каталог наполняется'}</h3><p>Пришлите VIN — подберём нужную запчасть.</p><p><button data-act="vin">Подбор по VIN</button></p></div>`;
@@ -239,12 +308,14 @@ function card(p){return `<article class="card"><div class="ph" data-act="open" d
 <div class="price">${money(p.price)}</div><button data-act="add" data-id="${p.id}">В корзину</button></div></article>`}
 
 function openPart(id){const p=PUB.parts.find(x=>x.id===id);if(!p)return;
+ seen=[id,...seen.filter(x=>x!==id)].slice(0,6);store.set('seen',seen);renderShop();
  const rows=[['Артикул',p.art],['Состояние',p.cond],['OEM номер',p.oem],['Номера замен',p.cross],['Производитель',p.brand],['Марка / модель',[p.make,p.model].filter(Boolean).join(' ')],['Кузов',p.body],['Двигатель',p.engine],['Год',p.year],['Сторона',[p.lr,p.fr,p.ud].filter(Boolean).join(', ')],['Цвет',p.color],['Наличие',p.qty+' шт.']].filter(r=>r[1]);
  const d=modal(esc(p.name),`${p.photos?.length?`<img class="big" src="${esc(p.photos[0])}" alt=""><div class="thumbs">${p.photos.map(s=>`<div><img src="${esc(s)}" alt=""></div>`).join('')}</div>`:''}
  <div class="price">${money(p.price)}</div><table>${rows.map(r=>`<tr><th>${r[0]}</th><td>${esc(r[1])}</td></tr>`).join('')}</table><p style="margin:12px 0;white-space:pre-line">${esc(p.desc)}</p>
- <div class="row"><button data-add>В корзину</button><a class="btn green" target="_blank" rel="noopener" href="${waUrl(`Здравствуйте! Интересует: ${p.name} (арт. ${p.art}), ${money(p.price)}`)}">WhatsApp</a><button class="ghost" data-share>Поделиться</button></div>`);
+ <div class="row"><button data-add>В корзину</button><a class="btn green" target="_blank" rel="noopener" href="${waUrl(`Здравствуйте! Интересует: ${p.name} (арт. ${p.art}), ${money(p.price)}`)}">WhatsApp</a><button class="ghost" data-share>Поделиться</button><button class="amber" data-hint>🔧 Чем менять</button></div>`);
  $$('.thumbs img',d).forEach(i=>i.onclick=()=>$('.big',d).src=i.src);
  $('[data-add]',d).onclick=()=>addCart(id);
+ $('[data-hint]',d).onclick=()=>openHints(hintFor(p));
  $('[data-share]',d).onclick=async()=>{const url=location.origin+location.pathname+'#part='+id;if(navigator.share)navigator.share({title:p.name,url}).catch(()=>{});else toast(await copy(url)?'Ссылка скопирована':url)};
 }
 function addCart(id){const p=PUB.parts.find(x=>x.id===id);let i=cart.find(c=>c.id===id);if(!i)cart.push(i={id,n:0});if(i.n>=p.qty)return toast('Больше нет в наличии');i.n++;store.set('cart',cart);renderShop();toast('Добавлено в корзину',1500)}
@@ -255,13 +326,19 @@ function openCart(){
  const d=modal('Корзина',items.length?`<table>${items.map(x=>`<tr><td>${esc(x.p.name)}<div class="meta">арт. ${esc(x.p.art)} · ${money(x.p.price)}</div></td><td><div class="row" style="flex-wrap:nowrap"><button class="ghost sm" data-d="-1" data-id="${x.id}">−</button>${x.n}<button class="ghost sm" data-d="1" data-id="${x.id}">+</button></div></td><td><button class="red sm" data-d="0" data-id="${x.id}">✕</button></td></tr>`).join('')}</table>
  <div class="price" style="margin:14px 0">Итого: ${money(total)}</div><div class="form"><input id="oName" placeholder="Ваше имя"><input id="oVin" placeholder="VIN или модель авто"><textarea id="oNote" class="full" placeholder="Комментарий, доставка"></textarea></div>
  <div class="row" style="margin-top:12px"><button class="green" data-o="wa">Заказать в WhatsApp</button><button data-o="max">Заказать в MAX</button><a class="btn ghost" href="tel:${cfg().phone}">Позвонить</a></div>`:'<p>Корзина пуста.</p>');
+ d.classList.add('drawer');
  $$('[data-d]',d).forEach(b=>b.onclick=()=>{const i=cart.find(c=>c.id===b.dataset.id),p=PUB.parts.find(p=>p.id===i.id),v=+b.dataset.d;i.n=v?Math.min(p.qty,i.n+v):0;cart=cart.filter(c=>c.n>0);store.set('cart',cart);d.close();renderShop();openCart()});
  $$('[data-o]',d).forEach(b=>b.onclick=()=>{const t=`Здравствуйте! Заказ с сайта svAUTOZAP:\n${items.map((x,k)=>`${k+1}. ${x.p.name} (арт. ${x.p.art}) — ${x.n} шт. × ${money(x.p.price)}`).join('\n')}\nИтого: ${money(total)}\nИмя: ${$('#oName',d).value}\nАвто/VIN: ${$('#oVin',d).value}\n${$('#oNote',d).value}`;
   b.dataset.o==='wa'?window.open(waUrl(t),'_blank','noopener'):openMax(t)});
 }
-function openVin(){const d=modal('Подбор по VIN',`<div class="form"><input id="vVin" placeholder="VIN (17 знаков)" maxlength="17" class="full"><input id="vNeed" placeholder="Какая запчасть нужна" class="full"></div><div class="row" style="margin-top:12px"><button class="green" data-o="wa">Отправить в WhatsApp</button><button data-o="max">В MAX</button></div>`);
+function openVin(){const d=modal('Подбор по VIN',`<div class="form"><input id="vVin" placeholder="VIN (17 знаков)" maxlength="17" class="full" autocomplete="off"><div id="vRes" class="full note">Введите VIN — покажем кузов.</div><input id="vNeed" placeholder="Какая запчасть нужна" class="full"></div><div class="row" style="margin-top:12px"><button class="green" data-o="wa">Отправить в WhatsApp</button><button data-o="max">В MAX</button></div>`);
+ $('#vVin',d).oninput=e=>{const v=e.target.value.trim(),r=decodeVin(v),box=$('#vRes',d);
+  box.innerHTML=r?`Похоже на <b>${esc(r.name)}</b>. <button class="amber sm" type="button">Показать запчасти на этот кузов</button>`:v.length===17?'Кузов по этому VIN не распознан — отправьте нам, подберём вручную.':`Введено ${v.length} из 17.`;
+  const b=$('button',box);if(b)b.onclick=()=>{flt={...flt,chassis:r.code,q:'',cond:'',cat:'',fav:false};$('#fQ').value='';d.close();renderShop();$('#grid').scrollIntoView()}};
  $$('[data-o]',d).forEach(b=>b.onclick=()=>{const t=`Здравствуйте! Подберите запчасть.\nVIN: ${$('#vVin',d).value}\nНужно: ${$('#vNeed',d).value}`;b.dataset.o==='wa'?window.open(waUrl(t),'_blank','noopener'):openMax(t)})}
-function openHints(){modal('Подсказка при ремонте',`<p class="note">Размеры типовые и зависят от мотора и кузова. Перед работой сверьтесь по VIN с сервисной документацией (моменты затяжки тоже берите оттуда).</p>${HINTS.map(h=>`<details><summary>${h[0]}</summary><div>${h[1]}</div></details>`).join('')}`)}
+function openHints(start=0){const d=modal('🔧 Подсказка при ремонте',`<p class="note">Размеры типовые и зависят от мотора и кузова. Моменты затяжки берите по VIN из сервисной документации.</p><div class="guide"><div class="gtabs">${HINTS.map((h,i)=>`<button class="ghost sm" data-h="${i}">${h[0]}</button>`).join('')}</div><div class="gbody"></div></div>`);
+ d.classList.add('wide');const show=i=>{$$('[data-h]',d).forEach(b=>b.classList.toggle('on',+b.dataset.h===i));$('.gbody',d).innerHTML=`<h3>${HINTS[i][0]}</h3><div>${HINTS[i][1]}</div>`};
+ $$('[data-h]',d).forEach(b=>b.onclick=()=>show(+b.dataset.h));show(start)}
 
 /* ===== Вход администратора ===== */
 async function sha(t){const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,'0')).join('')}
@@ -273,8 +350,21 @@ async function enterAdmin(){
  let saved;try{saved=await idb('readonly','state')}catch{toast('Браузер не даёт сохранять данные (приватный режим?)',8000)}
  if(saved){S=saved.S;dirty=saved.dirty;baseRev=saved.baseRev}
  S.settings={...DEFAULTS,...S.settings};admin=true;render();
+ await importOld();
  if(ghReady()&&!dirty)loadRemote(true);
 }
+/* перенос из прежней версии сайта (localStorage) */
+const OLD_DEMO=['Насос ГУР Mercedes M272 / M273|12500|6000','Генератор 180A Bosch Mercedes W211 / W204|14900|7500','Стартер Mercedes M271 / M272|8900|4200','Катушка зажигания (комплект 1 шт.)|3200|1650','Блок управления АКПП ISM 7G-Tronic|22500|11000','Рычаг передний нижний (новый)|8500|4800'];
+function fromOld(parts,sold){const cat={'Электрика':'Электрооборудование','Трансмиссия':'Трансмиссия и привод'},str=v=>String(v??'');
+ const P=parts.filter(o=>!OLD_DEMO.includes(`${o.name}|${o.price}|${o.cost}`)).map((o,i)=>({id:/^[\w-]+$/.test(str(o.id))?str(o.id):uid()+i,art:str(o.sku),barcode:str(o.barcode),name:str(o.name),cond:o.condition==='new'?'Новое':'Б/у',qty:+o.qty||0,cost:+o.cost||0,price:+o.price||0,place:str(o.location),
+  category:cat[o.category]||o.category||'Другое',sub:'',make:str(o.brand),model:str(o.model),brand:str(o.manufacturer),oem:str(o.oem),year:str(o.year),desc:str(o.description),status:'В наличии',orig:'Оригинал',photos:str(o.photo).startsWith('data:image/')?[str(o.photo)]:[],created:Date.now()-i}));
+ const V=(sold||[]).map((o,i)=>{const m=str(o.date).match(/(\d+)\.(\d+)\.(\d+)\D+(\d+):(\d+)/);return{id:uid()+i,part:(P.find(p=>p.art===o.sku)||{}).id,name:str(o.name),art:str(o.sku),cond:'',qty:+o.qty||1,price:+o.price||0,cost:+o.cost||0,pay:'',chan:'',buyer:'',date:m?new Date(m[3],m[2]-1,m[1],m[4],m[5]).getTime():Date.now()}});
+ return{parts:P,sales:V}}
+async function importOld(){if(S.parts.length||S.sales.length||store.get('oldDone',false))return;
+ let p,v;try{p=JSON.parse(localStorage.getItem('svautozap_parts_v1'))||[];v=JSON.parse(localStorage.getItem('svautozap_sold_v1'))||[]}catch{return}
+ const d=fromOld(p,v);if(!d.parts.length&&!d.sales.length)return;
+ if(confirm(`Перенести из старой версии: запчастей — ${d.parts.length}, продаж — ${d.sales.length}? (Примеры не переносятся.)`)){Object.assign(S,d);await save();render()}
+ store.set('oldDone',true)}
 async function save(changed=true){if(changed){dirty=true;ver++}try{await idb('readwrite','state',{S,dirty,baseRev})}catch{toast('Не удалось сохранить на устройстве! Сделайте резервную копию.',8000)}}
 async function commitChange(){await save();render();if(store.get('auto',true)&&ghReady())publish(true)}
 
@@ -291,15 +381,17 @@ function paneParts(el){
  const stock=S.parts.reduce((s,p)=>s+p.qty,0),cost=S.parts.reduce((s,p)=>s+p.qty*p.cost,0),val=S.parts.reduce((s,p)=>s+p.qty*p.price,0);
  el.innerHTML=`<div class="stats"><div class="stat"><span>Позиций / штук</span><b>${S.parts.length} / ${stock}</b></div><div class="stat"><span>Склад по закупу</span><b>${money(cost)}</b></div><div class="stat"><span>Склад по продаже</span><b>${money(val)}</b></div><div class="stat"><span>Ожидаемая наценка</span><b>${money(val-cost)}</b></div></div>
  <div class="row"><button data-new="Новое">+ Новая запчасть</button><button class="amber" data-new="Б/у">+ Б/у запчасть</button><button class="ghost" id="labAll">Печать всех этикеток</button></div>
- <div class="filters"><input id="aq" placeholder="Поиск: название, артикул, штрих-код, OEM, место" value="${esc(aq)}"><select id="ac"><option value="">Новые и б/у</option><option value="Новое">Новые</option><option value="Б/у">Б/у</option><option value="0">Нет на складе</option></select></div><div class="scroll"><table id="pt"></table></div>`;
+ <div class="filters"><input id="aq" placeholder="Поиск: название, артикул, штрих-код, OEM, место" value="${esc(aq)}"><select id="ac"><option value="">Новые и б/у</option><option value="Новое">Новые</option><option value="Б/у">Б/у</option><option value="0">Нет на складе</option><option value="old">Лежат дольше 90 дней</option></select></div><div class="scroll"><table id="pt"></table></div>`;
  $('#ac',el).value=acond;
- const draw=()=>{const q=aq.toLowerCase();const l=S.parts.filter(p=>(!acond||(acond==='0'?p.qty<1:p.cond===acond))&&[p.name,p.art,p.barcode,p.oem,p.place,p.model].join(' ').toLowerCase().includes(q)).sort((a,b)=>b.created-a.created);
-  $('#pt',el).innerHTML=`<tr><th>Фото</th><th>Запчасть</th><th>Место</th><th>Кол-во</th><th>Закуп</th><th>Цена</th><th></th></tr>`+(l.map(p=>`<tr><td>${p.photos[0]?`<img src="${esc(preview(p.photos[0]))}" style="width:56px;height:44px;object-fit:cover" alt="">`:'—'}</td><td>${esc(p.name)}<div class="meta">${esc(p.cond)} · арт. ${esc(p.art)} · ШК ${esc(p.barcode)}</div></td><td>${esc(p.place)}</td><td><div class="row" style="flex-wrap:nowrap"><button class="ghost sm" data-q="-1" data-id="${p.id}">−</button>${p.qty}<button class="ghost sm" data-q="1" data-id="${p.id}">+</button></div></td><td>${money(p.cost)}</td><td>${money(p.price)}</td><td><div class="row" style="flex-wrap:nowrap"><button class="sm" data-e="${p.id}">Изменить</button><button class="ghost sm" data-l="${p.id}">Этикетка</button><button class="green sm" data-s="${p.id}">Продать</button><button class="red sm" data-r="${p.id}">✕</button></div></td></tr>`).join('')||'<tr><td colspan="7">Пока пусто. Добавьте первую запчасть.</td></tr>')};
+ const draw=()=>{const q=aq.toLowerCase();const l=S.parts.filter(p=>(!acond||(acond==='0'?p.qty<1:acond==='old'?p.qty>0&&Date.now()-p.created>90*864e5:p.cond===acond))&&[p.name,p.art,p.barcode,p.oem,p.place,p.model].join(' ').toLowerCase().includes(q)).sort((a,b)=>b.created-a.created);
+  $('#pt',el).innerHTML=`<tr><th>Фото</th><th>Запчасть</th><th>Место</th><th>Кол-во</th><th>Закуп</th><th>Цена</th><th></th></tr>`+(l.map(p=>`<tr><td>${p.photos[0]?`<img src="${esc(preview(p.photos[0]))}" style="width:56px;height:44px;object-fit:cover" alt="">`:'—'}</td><td>${esc(p.name)}<div class="meta">${esc(p.cond)} · арт. ${esc(p.art)} · ШК ${esc(p.barcode)}</div></td><td>${esc(p.place)}</td><td><div class="row" style="flex-wrap:nowrap"><button class="ghost sm" data-q="-1" data-id="${p.id}">−</button>${p.qty}<button class="ghost sm" data-q="1" data-id="${p.id}">+</button></div></td><td>${money(p.cost)}</td><td>${money(p.price)}</td><td><div class="row" style="flex-wrap:nowrap"><button class="sm" data-e="${p.id}">Изменить</button><button class="ghost sm" data-l="${p.id}">Этикетка</button><button class="ghost sm" data-c="${p.id}" title="Скопировать текст объявления">Текст</button><button class="ghost sm" data-dup="${p.id}" title="Создать похожую">Копия</button><button class="green sm" data-s="${p.id}">Продать</button><button class="red sm" data-r="${p.id}">✕</button></div></td></tr>`).join('')||'<tr><td colspan="7">Пока пусто. Добавьте первую запчасть.</td></tr>')};
  draw();
  $('#aq',el).oninput=e=>{aq=e.target.value;draw()};$('#ac',el).onchange=e=>{acond=e.target.value;draw()};
  $$('[data-new]',el).forEach(b=>b.onclick=()=>partForm(null,b.dataset.new));
  $('#labAll',el).onclick=()=>labels(S.parts.filter(p=>p.qty>0).map(p=>[p,p.qty]));
- $('#pt',el).onclick=e=>{const b=e.target.closest('button');if(!b)return;const p=S.parts.find(x=>x.id===(b.dataset.id||b.dataset.e||b.dataset.l||b.dataset.s||b.dataset.r));
+ $('#pt',el).onclick=e=>{const b=e.target.closest('button');if(!b)return;const p=S.parts.find(x=>x.id===(b.dataset.id||b.dataset.e||b.dataset.l||b.dataset.s||b.dataset.r||b.dataset.c||b.dataset.dup));
+  if(b.dataset.c)return copy(`${p.name}\n${money(p.price)}\n${descOf(p)}\nАрт. ${p.art}\nsvAUTOZAP, ${cfg().phoneView}`).then(ok=>toast(ok?'Объявление скопировано':'Не удалось скопировать'));
+  if(b.dataset.dup)return partForm(null,p.cond,p);
   if(b.dataset.q){p.qty=Math.max(0,p.qty+ +b.dataset.q);commitChange()}else if(b.dataset.e)partForm(p);else if(b.dataset.l){const n=+prompt('Сколько этикеток напечатать?',p.qty||1);if(n>0)labels([[p,Math.min(n,500)]])}
   else if(b.dataset.s)sellDialog(p);else if(confirm(`Удалить «${p.name}»? Отменить нельзя.`)){S.parts=S.parts.filter(x=>x!==p);commitChange()}};
 }
@@ -308,13 +400,13 @@ const photoCache=new Map();const preview=s=>photoCache.get(s)||s;
 function shrink(file){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),i=new Image();i.onload=()=>{const k=Math.min(1,1280/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',.82))};i.onerror=()=>{URL.revokeObjectURL(u);rej()};i.src=u})}
 function ean13(n){const s='20'+String(n).padStart(10,'0');const sum=[...s].reduce((a,d,i)=>a+d*(i%2?3:1),0);return s+(10-sum%10)%10}
 
-function partForm(p,cond){
- const isNew=!p;const v=p?{...p,photos:[...p.photos]}:{id:uid(),cond,category:'Двигатель',status:'В наличии',qty:1,make:'Mercedes-Benz',orig:'Оригинал',photos:[],art:'',barcode:'',cost:'',price:''};
+function partForm(p,cond,base){
+ const isNew=!p;const v=p?{...p,photos:[...p.photos]}:base?{...base,id:uid(),art:'',barcode:'',photos:[],qty:1,created:0}:{id:uid(),cond,category:'Двигатель',status:'В наличии',qty:1,make:'Mercedes-Benz',orig:'Оригинал',photos:[],art:'',barcode:'',cost:'',price:''};
  const inp=(k,l,extra='')=>`<label>${l}<input name="${k}" value="${esc(v[k])}" ${extra}></label>`;
  const sel=(k,l,o)=>`<label>${l}<select name="${k}">${o.map(x=>`<option value="${esc(x)}" ${v[k]===x?'selected':''}>${esc(x||'—')}</option>`).join('')}</select></label>`;
  const d=modal(isNew?(cond==='Б/у'?'Новая позиция: б/у':'Новая позиция: новая запчасть'):'Изменить запчасть',`<form>
  <fieldset><legend>Основное</legend><div class="form"><label class="full">Название (до 50 знаков для Авито) *<input name="name" required maxlength="100" value="${esc(v.name)}" placeholder="Генератор Mercedes W211 M272"></label>
- ${sel('cond','Состояние *',['Новое','Б/у'])}${inp('qty','Количество *','type="number" min="0" step="1" required')}${inp('price','Цена продажи, ₽ *','type="number" min="1" required')}${inp('cost','Цена закупа, ₽ (видите только вы)','type="number" min="0"')}
+ ${sel('cond','Состояние *',['Новое','Б/у'])}${inp('qty','Количество *','type="number" min="0" step="1" required')}${inp('price','Цена продажи, ₽ *','type="number" min="1" required')}${inp('cost','Цена закупа, ₽ (видите только вы)','type="number" min="0"')}<div class="full row"><span class="meta">Наценка к закупу:</span>${[30,50,70,100].map(n=>`<button type="button" class="ghost sm" data-mark="${n}">+${n}%</button>`).join('')}<span class="meta" id="gain"></span></div>
  ${inp('place','Место на складе','placeholder="Стеллаж А, полка 3"')}${inp('supplier','Поставщик закупа')}${inp('donor','Донор (VIN / пробег), для б/у')}</div></fieldset>
  <fieldset><legend>Артикул и штрих-код</legend><div class="form">${inp('art','Артикул (пусто — присвоится сам)')}${inp('barcode','Штрих-код (пусто — присвоится сам; можно отсканировать заводской)')}</div></fieldset>
  <fieldset><legend>Для Авито и Дрома</legend><div class="form">${sel('category','Раздел (SparePartType) *',Object.keys(CATS))}<label>Подтип<input name="sub" list="subs" value="${esc(v.sub)}"><datalist id="subs"></datalist></label>
@@ -322,13 +414,16 @@ function partForm(p,cond){
  ${inp('make','Марка авто')}${inp('model','Модель','placeholder="E-класс"')}${inp('body','Кузов','placeholder="W211"')}${inp('engine','Двигатель','placeholder="M272"')}${inp('year','Год','placeholder="2006-2009"')}
  ${sel('lr','Лево / право (LR)',['','Лев.','Прав.'])}${sel('fr','Перед / зад (FR)',['','Перед.','Зад.'])}${sel('ud','Верх / низ (UD)',['','Верх.','Ниж.'])}${inp('color','Цвет')}
  ${sel('status','Наличие',['В наличии','Под заказ'])}${inp('days','Срок поставки, дней (если под заказ)','type="number" min="0"')}
- <label class="full">Описание<textarea name="desc" maxlength="3000">${esc(v.desc)}</textarea></label></div></fieldset>
+ <div class="full"><button type="button" class="ghost sm" id="gen">✍ Составить описание</button></div><label class="full">Описание<textarea name="desc" maxlength="3000">${esc(v.desc)}</textarea></label></div></fieldset>
  <fieldset><legend>Фото (до 10, первое — главное)</legend><input type="file" id="files" accept="image/*" multiple><div class="thumbs" id="th"></div></fieldset>
  <div class="row"><button class="green">Сохранить</button><button type="button" class="ghost" id="saveL">Сохранить и напечатать этикетки</button></div></form>`);
  const f=$('form',d),subs=()=>$('#subs',d).innerHTML=(CATS[f.category.value]||[]).map(s=>`<option value="${esc(s)}">`).join('');subs();f.category.onchange=subs;
  const th=()=>{$('#th',d).innerHTML=v.photos.map((s,i)=>`<div><img src="${esc(preview(s))}" alt="" data-main="${i}" title="Сделать главным"><button type="button" data-del="${i}">✕</button></div>`).join('')};th();
  $('#th',d).onclick=e=>{const t=e.target;if(t.dataset.del!=null)v.photos.splice(+t.dataset.del,1);else if(t.dataset.main!=null)v.photos.unshift(...v.photos.splice(+t.dataset.main,1));th()};
  $('#files',d).onchange=async e=>{for(const file of e.target.files){if(v.photos.length>=10)break;try{v.photos.push(await shrink(file))}catch{toast('Не удалось открыть фото '+file.name+' (нужен JPG или PNG)')}}e.target.value='';th()};
+ const gain=()=>{const g=(+f.price.value||0)-(+f.cost.value||0);$('#gain',d).textContent=+f.cost.value&&+f.price.value?`прибыль ${money(g)} с штуки`:''};f.price.oninput=f.cost.oninput=gain;gain();
+ $$('[data-mark]',d).forEach(b=>b.onclick=()=>{if(!+f.cost.value)return toast('Сначала укажите цену закупа');f.price.value=Math.ceil(f.cost.value*(1+b.dataset.mark/100)/50)*50;gain()});
+ $('#gen',d).onclick=()=>{if(f.desc.value&&!confirm('Заменить описание?'))return;const o=Object.fromEntries(new FormData(f));f.desc.value=descOf({...o,desc:''})+'\nПодберём по VIN. svAUTOZAP.'};
  let print=false;$('#saveL',d).onclick=()=>{print=true;f.requestSubmit()};
  f.onkeydown=e=>{if(e.key==='Enter'&&e.target.name==='barcode')e.preventDefault()};
  f.onsubmit=e=>{e.preventDefault();const o=Object.fromEntries(new FormData(f));for(const k in o)o[k]=o[k].trim();
@@ -352,7 +447,7 @@ function labels(list){const box=$('#labels');box.innerHTML='';for(const[p,n]of l
 let reader=null;
 function stopCam(){reader?.reset();reader=null}
 function findCode(code){code=code.trim();if(!code)return;const p=S.parts.find(x=>x.barcode===code||x.art.toLowerCase()===code.toLowerCase())||(code.length===12&&S.parts.find(x=>x.barcode==='0'+code));
- if(!p)return toast('Не найдено: '+code);if(p.qty<1)return toast(`«${p.name}» — на складе 0 шт.`,5000);sellDialog(p)}
+ if(!p)return toast('Не найдено: '+code);beep();if(p.qty<1)return toast(`«${p.name}» — на складе 0 шт.`,5000);sellDialog(p)}
 function paneSell(el){
  el.innerHTML=`<div class="panel"><h3>Сканируйте штрих-код</h3><p class="note">USB/Bluetooth-сканер: поставьте курсор в поле и сканируйте. Или введите артикул вручную.</p><form class="row" style="flex-wrap:nowrap"><input id="scan" placeholder="Штрих-код или артикул" autocomplete="off"><button>Найти</button></form>
  <div class="row" style="margin-top:12px"><button class="ghost" id="cam">📷 Сканировать камерой</button><button class="red" id="camOff" hidden>Выключить камеру</button></div><video id="vid" hidden muted playsinline></video></div>`;
@@ -373,6 +468,7 @@ function sellDialog(p){
 function paneSold(el){
  const m=new Date();m.setDate(1);m.setHours(0,0,0,0);const sum=l=>l.reduce((s,x)=>s+x.qty*x.price,0),prof=l=>l.reduce((s,x)=>s+x.qty*(x.price-x.cost),0),mon=S.sales.filter(s=>s.date>=m);
  el.innerHTML=`<div class="stats"><div class="stat"><span>Выручка за месяц</span><b>${money(sum(mon))}</b></div><div class="stat"><span>Прибыль за месяц</span><b>${money(prof(mon))}</b></div><div class="stat"><span>Выручка всего</span><b>${money(sum(S.sales))}</b></div><div class="stat"><span>Прибыль всего</span><b>${money(prof(S.sales))}</b></div></div>
+ <div class="panel"><h3>Выручка за 14 дней</h3><div class="chart">${(()=>{const days=[...Array(14)].map((_,i)=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-13+i);const e=new Date(d);e.setDate(e.getDate()+1);return{d,v:sum(S.sales.filter(s=>s.date>=d&&s.date<e))}}),max=Math.max(1,...days.map(x=>x.v));return days.map(x=>`<div title="${x.d.toLocaleDateString('ru-RU')}: ${money(x.v)}"><i style="height:${Math.round(x.v/max*90)}px"></i><span>${x.d.getDate()}</span></div>`).join('')})()}</div></div>
  <div class="row"><button class="ghost" id="sx">Скачать продажи в Excel</button></div><div class="scroll" style="margin-top:10px"><table><tr><th>Дата</th><th>Запчасть</th><th>Кол-во</th><th>Сумма</th><th>Прибыль</th><th>Оплата / где</th><th></th></tr>${S.sales.map(s=>`<tr><td>${new Date(s.date).toLocaleString('ru-RU',{dateStyle:'short',timeStyle:'short'})}</td><td>${esc(s.name)}<div class="meta">${esc(s.art)} ${esc(s.buyer)}</div></td><td>${s.qty}</td><td>${money(s.qty*s.price)}</td><td>${money(s.qty*(s.price-s.cost))}</td><td>${esc(s.pay)} / ${esc(s.chan)}</td><td><button class="ghost sm" data-ret="${s.id}">Возврат</button></td></tr>`).join('')||'<tr><td colspan="7">Продаж пока нет.</td></tr>'}</table></div>`;
  $$('[data-ret]',el).forEach(b=>b.onclick=()=>{const s=S.sales.find(x=>x.id===b.dataset.ret),p=S.parts.find(x=>x.id===s.part);if(!confirm('Оформить возврат на склад?'))return;if(!p)return toast('Карточка запчасти удалена — создайте её заново');p.qty+=s.qty;S.sales=S.sales.filter(x=>x!==s);commitChange()});
  $('#sx',el).onclick=()=>download('prodazhi.xlsx',xlsx([['Дата','Артикул','Наименование','Состояние','Кол-во','Цена','Закуп','Прибыль','Оплата','Где','Покупатель'],...S.sales.map(s=>[new Date(s.date).toLocaleString('ru-RU'),s.art,s.name,s.cond,s.qty,s.price,s.cost,s.qty*(s.price-s.cost),s.pay,s.chan,s.buyer])]));
@@ -439,7 +535,7 @@ function paneSet(el){const c=S.settings,g=gh();
  $('#pull',el).onclick=()=>loadRemote(false);
  $('#forget',el).onclick=()=>{store.set('gh',{});renderAdmin()};
  $('#bk',el).onclick=()=>download(`svautozap-kopiya-${new Date().toISOString().slice(0,10)}.json`,JSON.stringify(S),'application/json');
- $('#rs',el).onchange=async e=>{try{const d=JSON.parse(await e.target.files[0].text());if(!Array.isArray(d.parts)||!Array.isArray(d.sales))throw 0;if(!confirm('Заменить текущий склад данными из копии?'))return;S={...blank(),...d};commitChange()}catch{toast('Это не файл копии svAUTOZAP')}};
+ $('#rs',el).onchange=async e=>{try{const d=JSON.parse(await e.target.files[0].text());const old=Array.isArray(d.sold);if(!Array.isArray(d.parts)||!(old||Array.isArray(d.sales)))throw 0;if(!confirm('Заменить текущий склад данными из копии?'))return;S=old?{...S,...fromOld(d.parts,d.sold)}:{...blank(),...d};commitChange()}catch{toast('Это не файл копии svAUTOZAP')}};
 }
 
 /* ===== GitHub ===== */
@@ -497,7 +593,7 @@ async function publish(auto){
 /* ===== Запуск ===== */
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const{act,id}=b.dataset;
  if(act==='open')openPart(id);else if(act==='add')addCart(id);else if(act==='fav'){e.stopPropagation();favs=favs.includes(id)?favs.filter(x=>x!==id):[...favs,id];store.set('favs',favs);renderShop()}
- else if(act==='cart')openCart();else if(act==='vin')openVin();else if(act==='hints')openHints();else if(act==='max')openMax();
+ else if(act==='cart')openCart();else if(act==='vin')openVin();else if(act==='hints')openHints();else if(act==='nochassis'){flt.chassis='';renderShop()}else if(act==='max')openMax();
  else if(act==='wa')window.open(waUrl('Здравствуйте! Пишу с сайта svAUTOZAP.'),'_blank','noopener');else if(act==='call')location.href='tel:'+cfg().phone;
  else if(act==='publish')publish();else if(act==='exit'){stopCam();sessionStorage.removeItem('sv_admin');admin=false;history.replaceState(null,'',location.pathname.replace(/sv6264\/?$/,''));loadPublic()}});
 async function loadPublic(){
@@ -508,6 +604,12 @@ $('#fQ').oninput=e=>{flt.q=e.target.value;renderShop()};$('#fCat').onchange=e=>{
 $$('#condTabs button').forEach(b=>b.onclick=()=>{if(b.dataset.fav)flt.fav=true;else{flt.fav=false;flt.cond=b.dataset.c}renderShop()});
 addEventListener('hashchange',()=>{if(wantsAdmin()&&!admin)login()});
 addEventListener('beforeunload',e=>{if(publishing)e.preventDefault()});
+addEventListener('keydown',e=>{if(e.key!=='/'||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||$('dialog:modal'))return;const i=admin?$('#aq'):$('#fQ');if(i){e.preventDefault();i.focus()}});
+/* свечение за курсором на карточках */
+addEventListener('pointermove',e=>{const c=e.target.closest?.('.card');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--x',e.clientX-r.left+'px');c.style.setProperty('--y',e.clientY-r.top+'px')});
+/* 5 быстрых нажатий по логотипу — вход администратора */
+let taps=0,tapT;$('.brand').addEventListener('click',()=>{clearTimeout(tapT);tapT=setTimeout(()=>taps=0,1200);if(++taps>=5){taps=0;if(!admin)login()}});
+$('#hacks').innerHTML=HACKS.map(h=>`<div class="hack"><em>${h[0]}</em><h3>${h[1]}</h3><p>${h[2]}</p></div>`).join('');
 loadPublic().then(()=>{if(wantsAdmin())login()});
 
 </script>
